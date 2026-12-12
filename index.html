@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>DIGITAL PRODUCT RADAR — DISCOVER. CREATE. SELL.</title>
+<style>
+:root{--violet:#7c3aed;--blue:#2563eb;--teal:#14e0c8;--fuchsia:#e935c1;--orange:#ff8a1e;--yellow:#ffd21f;--ink:#0d0a26;--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.13);--line:rgba(255,255,255,.18);--text:#fff;--muted:#cfd2ff;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:radial-gradient(900px 600px at 85% -10%,rgba(233,53,193,.45),transparent 60%),radial-gradient(900px 700px at -10% 20%,rgba(20,224,200,.35),transparent 55%),radial-gradient(800px 600px at 50% 115%,rgba(255,138,30,.35),transparent 60%),linear-gradient(160deg,#1b0f4d 0%,#101a5e 45%,#0d0a26 100%);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+a{color:#7df9e8}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 90px}
+/* ---------- Splash ---------- */
+#splash{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(800px 550px at 80% 0%,rgba(233,53,193,.55),transparent 60%),radial-gradient(800px 550px at 10% 90%,rgba(20,224,200,.45),transparent 55%),linear-gradient(155deg,#24106b,#101a5e 55%,#0d0a26);overflow:auto}
+#splash.hide{display:none}
+.splash-card{text-align:center;max-width:760px;width:100%;animation:rise .8s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+.logo3d{width:168px;height:168px;margin:0 auto 8px;filter:drop-shadow(0 24px 34px rgba(0,0,0,.5));animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.sweep{transform-origin:100px 100px;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{animation:blip 2.2s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:.25}50%{opacity:1}}
+.brand-small{letter-spacing:.42em;font-weight:800;font-size:13px;color:var(--yellow);text-transform:uppercase}
+h1.mega{font-size:clamp(38px,8vw,74px);line-height:1.02;margin:10px 0 6px;font-weight:900;letter-spacing:.01em;background:linear-gradient(92deg,#fff 10%,#a5f3fc 38%,#f0abfc 65%,#fde68a 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.payoff{font-size:clamp(17px,3.4vw,26px);font-weight:900;letter-spacing:.34em;color:#fff;margin:4px 0}
+.payoff b:nth-child(1){color:var(--teal)}.payoff b:nth-child(2){color:var(--fuchsia)}.payoff b:nth-child(3){color:var(--yellow)}
+.subtitle{color:var(--muted);font-size:clamp(15px,2.6vw,19px);max-width:560px;margin:12px auto 24px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 24px;min-height:48px;font-weight:800;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),linear-gradient(92deg,var(--violet),var(--blue));box-shadow:0 12px 26px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.25);transition:transform .15s,filter .15s;text-decoration:none;font-size:15px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:translateY(1px)}
+.btn.big{font-size:18px;padding:17px 38px;letter-spacing:.06em;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%),linear-gradient(92deg,var(--fuchsia),var(--orange));box-shadow:0 16px 36px rgba(233,53,193,.5),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.25)}
+.btn.teal{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%),linear-gradient(92deg,#0d9488,var(--teal));color:#04231e}
+.btn.gold{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%),linear-gradient(92deg,var(--orange),var(--yellow));color:#3a2400}
+.btn.ghost{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.danger{background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 45%),linear-gradient(92deg,#dc2626,#f97316)}
+.btn.sm{padding:8px 15px;min-height:40px;font-size:13.5px}
+.lang-toggle{display:inline-flex;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px;box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 18px;min-height:42px;border-radius:999px;font-size:14px}
+.lang-toggle button.on{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(92deg,var(--violet),var(--fuchsia));color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.55)}
+.splash-lang{margin-bottom:20px}
+/* ---------- App shell ---------- */
+#app{display:none}#app.show{display:block}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 4px 10px}
+.topbar .mini-logo{width:52px;height:52px;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.topbar h2{margin:0;font-size:clamp(19px,3.4vw,27px);font-weight:900;letter-spacing:.02em}
+.topbar .pay{font-size:11px;letter-spacing:.32em;font-weight:800;color:var(--yellow)}
+.topbar .spacer{flex:1}
+.layout{display:grid;grid-template-columns:232px 1fr;gap:18px;align-items:start}
+nav.side{position:sticky;top:14px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1.5px solid var(--line);border-radius:26px;padding:12px;box-shadow:0 22px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+nav.side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);font-weight:750;padding:9px 10px;min-height:48px;border-radius:16px;font-size:14.5px}
+nav.side button:hover{background:rgba(255,255,255,.1);color:#fff}
+nav.side button.on{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 50%),linear-gradient(92deg,var(--violet),var(--blue));color:#fff;box-shadow:0 10px 22px rgba(37,99,235,.45)}
+.tile{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -4px 6px rgba(0,0,0,.28),0 8px 14px rgba(0,0,0,.35)}
+.tile svg{width:21px;height:21px}
+.g-violet{background:linear-gradient(145deg,#a78bfa,#6d28d9)}.g-blue{background:linear-gradient(145deg,#60a5fa,#1d4ed8)}.g-teal{background:linear-gradient(145deg,#5eead4,#0d9488)}.g-fuchsia{background:linear-gradient(145deg,#f0abfc,#c026d3)}.g-orange{background:linear-gradient(145deg,#fdba74,#ea580c)}.g-yellow{background:linear-gradient(145deg,#fde68a,#d97706)}.g-pink{background:linear-gradient(145deg,#f9a8d4,#db2777)}.g-green{background:linear-gradient(145deg,#86efac,#16a34a)}
+main{min-width:0}
+.view-head{margin:6px 0 16px}
+.view-head h3{font-size:clamp(26px,4.6vw,38px);margin:0 0 4px;font-weight:900}
+.view-head p{margin:0;color:var(--muted);line-height:1.55;max-width:760px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.32);margin-bottom:16px}
+.card h4{margin:0 0 12px;font-size:18px;font-weight:850}
+.grid{display:grid;gap:14px}.grid.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid.cols2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.grid.cols3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kpi{text-align:center;padding:18px 10px}
+.kpi .num{font-size:40px;font-weight:900;line-height:1;background:linear-gradient(92deg,#fff,#a5f3fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .lbl{color:var(--muted);font-weight:700;font-size:13px;margin-top:7px;line-height:1.35}
+.radar-box{display:grid;place-items:center;padding:8px 0 2px}
+.radar-svg{width:min(340px,82vw);height:auto;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+.quick{display:flex;flex-wrap:wrap;gap:11px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.end{justify-content:flex-end}.spacer{flex:1}
+label.fl{display:block;font-weight:750;font-size:13.5px;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=number],input[type=date],input[type=url],input[type=search],select,textarea{width:100%;background:#fff;border:1.5px solid #c7cbe8;border-radius:14px;color:#111;padding:11px 13px;min-height:46px;outline:none;box-shadow:0 4px 14px rgba(0,0,0,.25);color-scheme:light}
+input::placeholder,textarea::placeholder{color:#5b6472;opacity:1}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,224,200,.45)}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+select option,select optgroup{background:#fff;color:#111}
+select option:checked{background:#e9e4ff;color:#111}
+select:disabled,input:disabled,textarea:disabled{background:#e5e7eb;color:#374151;opacity:1;cursor:not-allowed}
+.field{margin-bottom:13px}
+input.manual-active{border-color:#ffd93d!important;background:#fff7cc;color:#111;box-shadow:0 0 0 3px rgba(255,217,61,.45)}
+input.manual-active::placeholder{color:#6b5a00;opacity:1}
+.manual-hint{margin-top:6px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:850;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--line);color:#fff;text-transform:uppercase}
+.badge.demo{background:linear-gradient(92deg,var(--orange),var(--yellow));color:#3a2400;border:0}
+.badge.good{background:linear-gradient(92deg,#16a34a,#4ade80);color:#052e12;border:0}
+.badge.mid{background:linear-gradient(92deg,#d97706,#facc15);color:#3a2400;border:0}
+.badge.low{background:rgba(255,255,255,.16)}
+.item-card h4{font-size:17px;margin-bottom:6px}
+.item-card p{color:var(--muted);line-height:1.55;margin:6px 0;font-size:14.5px}
+.meta{font-size:12.5px;color:#aab0ea}
+.score-pill{font-weight:900;font-size:15px;padding:6px 13px;border-radius:999px;background:linear-gradient(92deg,var(--violet),var(--fuchsia));box-shadow:0 8px 18px rgba(124,58,237,.5)}
+.empty{text-align:center;color:var(--muted);padding:30px 16px;line-height:1.6}
+.note{border-radius:16px;padding:13px 16px;background:rgba(255,210,31,.13);border:1.5px solid rgba(255,210,31,.45);color:#fff3c4;line-height:1.55;font-size:14px;margin-bottom:14px}
+.note.info{background:rgba(20,224,200,.12);border-color:rgba(20,224,200,.45);color:#d7fff8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
+th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.table-scroll{overflow-x:auto}
+input[type=range]{width:100%;accent-color:var(--fuchsia);height:36px}
+.slider-row{display:grid;grid-template-columns:1fr 64px;gap:12px;align-items:center}
+.slider-val{font-weight:900;font-size:19px;text-align:center;background:rgba(0,0,0,.35);border-radius:12px;padding:7px 0}
+.big-score{font-size:76px;font-weight:900;line-height:1;text-align:center;background:linear-gradient(92deg,var(--teal),#a5f3fc,var(--fuchsia));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result-num{font-size:25px;font-weight:900}
+.check{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);margin-bottom:8px;cursor:pointer;line-height:1.45}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:1px}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.source-card{display:block;text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1.5px solid var(--line);border-radius:18px;padding:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 26px rgba(0,0,0,.3);transition:transform .15s}
+.source-card:hover{transform:translateY(-3px)}
+.source-card b{font-size:16px}.source-card p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:rgba(255,255,255,.08);color:var(--muted);border-radius:999px;padding:9px 15px;min-height:42px;font-weight:750;font-size:13.5px}
+.chip.on{background:linear-gradient(92deg,var(--violet),var(--fuchsia));color:#fff;border-color:transparent}
+pre.out{white-space:pre-wrap;word-break:break-word;background:rgba(6,4,32,.6);border:1.5px solid var(--line);border-radius:16px;padding:16px;line-height:1.6;font-family:inherit;font-size:14.5px;margin:0}
+.activity li{margin-bottom:8px;color:var(--muted);line-height:1.5}
+.activity{margin:0;padding-left:20px}
+/* modal + toast */
+#modal-root{display:none;position:fixed;inset:0;z-index:80;background:rgba(5,3,25,.72);backdrop-filter:blur(5px);padding:16px;overflow:auto}
+#modal-root.show{display:block}
+.modal{max-width:760px;margin:26px auto;background:linear-gradient(170deg,#2b1578,#141c63 60%,#0e0b33);border:1.5px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 34px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);animation:rise .35s both}
+.modal h3{margin:0 0 14px;font-size:23px;font-weight:900}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);z-index:90;background:linear-gradient(92deg,#0d9488,var(--teal));color:#04231e;font-weight:850;padding:14px 24px;border-radius:999px;box-shadow:0 18px 38px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.25);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#toast.err{background:linear-gradient(92deg,#dc2626,#f97316);color:#fff}
+.source-group-title{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:17px;font-weight:900}
+.source-group-title:first-of-type{margin-top:6px}
+.source-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:12px;align-items:end;margin-bottom:6px}
+.source-card{display:flex;flex-direction:column;gap:12px}
+.source-check{display:flex;gap:11px;align-items:flex-start;cursor:pointer;flex:1}
+.source-check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}
+.source-check b{font-size:16px;line-height:1.3}
+.source-check small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;word-break:break-all}
+.source-card .btn{align-self:flex-start}
+@media(max-width:640px){.source-toolbar{grid-template-columns:1fr}}
+@media(max-width:860px){
+ .layout{grid-template-columns:1fr}
+ nav.side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px}
+ nav.side button{flex-direction:column;gap:6px;text-align:center;justify-content:center;font-size:12px;padding:10px 4px}
+ .wrap{padding:12px 12px 80px}.card{padding:16px}
+ .topbar h2{font-size:18px}.btn.big{font-size:16px;padding:16px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}nav.side,.topbar .lang-toggle,.no-print,#splash{display:none!important}.layout{grid-template-columns:1fr}.card{background:#fff;border-color:#ccc;box-shadow:none;color:#111}.card p,.meta,.kpi .lbl{color:#333}pre.out{background:#f6f6f6;color:#111}}
+</style>
+</head>
+<body>
+<div id="splash"></div>
+<div id="app"><div class="wrap" id="app-wrap"></div></div>
+<div id="modal-root" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============================================================
+   DIGITAL PRODUCT RADAR — by DIGITAL CREATOR LAB
+   DISCOVER. CREATE. SELL.
+   Standalone, offline-first, no paid APIs, no sign-up.
+   All data stays in this browser (localStorage).
+   ============================================================ */
+var STORE_KEY="digital_product_radar_v1";
+
+/* ---------------- i18n dictionary (centralized) ---------------- */
+var I18N={
+it:{
+subtitle:"Il laboratorio intelligente che trasforma le opportunità di mercato in prodotti digitali vendibili.",
+enter:"ENTRA NEL LABORATORIO",italiano:"🇮🇹 ITALIANO",english:"🇬🇧 ENGLISH",
+nav_dashboard:"Dashboard",nav_market:"Market Radar",nav_trends:"Trend Scanner",nav_competitors:"Competitor Intelligence",nav_ideas:"Idea Generator",nav_score:"Opportunity Score",nav_profit:"Profit Calculator",nav_lab:"Product Lab",nav_launch:"Launch Planner",nav_archive:"Archivio",
+tutorial:"Tutorial",backup:"Backup",restore:"Ripristina",close:"Chiudi",cancel:"Annulla",save:"Salva",saved:"Salvato ✓",deleted:"Eliminato",duplicated:"Duplicato ✓",edit:"Modifica",del:"Elimina",duplicate:"Duplica",copy:"Copia",copied:"Copiato negli appunti ✓",download:"Scarica",search:"Cerca…",all:"Tutti",yes:"Sì",no:"No",confirm_delete:"Eliminare definitivamente questo elemento?",confirm_restore:"Ripristinare il backup? I dati attuali verranno sostituiti.",required:"Compila i campi obbligatori evidenziati.",invalid_url:"Inserisci un link valido che inizia con http:// o https://",invalid_date:"Inserisci una data valida.",invalid_backup:"File di backup non valido: controlla che sia un JSON esportato da Digital Product Radar.",backup_done:"Backup scaricato ✓",restore_done:"Backup ripristinato ✓",demo:"ESEMPIO / DEMO",verified:"Dato verificato",estimate:"Stima",hypothesis:"Ipotesi",forecast:"Previsione",to_verify:"Da verificare",empty:"Ancora niente qui. Crea il primo elemento con il pulsante qui sopra.",created:"Creato il",updated:"Aggiornato il",category:"Categoria",status:"Stato",actions:"Azioni",open_source:"Apri fonte ↗",source_link:"Link verificabile",
+dash_title:"Centro di comando",dash_sub:"Scopri opportunità, progetta prodotti e preparali per la vendita. Tutto offline, tutto salvato in questo browser.",
+k_opp:"Opportunità individuate",k_ideas:"Idee in valutazione",k_best:"Migliori opportunità (score ≥ 65)",k_design:"Progetti in lavorazione",k_ready:"Prodotti pronti",k_published:"Prodotti pubblicati",
+btn_scan:"SCANSIONA IL MERCATO",btn_new_idea:"NUOVA IDEA",btn_analyze:"ANALIZZA OPPORTUNITÀ",btn_compare:"CONFRONTA PRODOTTI",btn_lab:"APRI PRODUCT LAB",btn_report:"REPORT COMMERCIALE",
+last_research:"Ultima ricerca di mercato",next_research:"Prossima ricerca consigliata",never:"Mai registrata",recent_activity:"Attività recenti",no_activity:"Nessuna attività registrata.",best_opp:"Migliori opportunità per punteggio",no_best:"Nessuna opportunità valutata: assegna uno score dal modulo Opportunity Score.",econ:"Indicatore economico (ultimo calcolo salvato)",econ_none:"Nessun calcolo salvato: apri il Profit Calculator.",econ_profit:"Utile prima delle imposte previsto",weekly:"Checklist ricerca settimanale",weekly_note:"Modalità manuale onesta: nessuna scansione automatica viene simulata. Le ricerche reali richiedono la consultazione diretta delle fonti (gratuite, senza chiave API) qui sotto o servizi esterni non inclusi.",mark_research_done:"Segna ricerca di oggi come fatta",research_done:"Ricerca registrata ✓ Prossima tra 7 giorni.",
+wk1:"Consulta 2 fonti (es. Product Hunt, Gumroad) e annota 3 problemi ricorrenti",wk2:"Leggi 1 community (Reddit/forum di nicchia) e salva le richieste ripetute",wk3:"Controlla Google Trends per 3 parole chiave delle tue idee",wk4:"Aggiorna 1 scheda concorrente con prezzi e funzioni verificate sul sito",wk5:"Valuta con lo Score almeno 1 opportunità e aggiorna il Profit Calculator",
+market_title:"Market Radar",market_sub:"Registra opportunità reali osservate sulle fonti. Nessun dato viene inventato: ciò che non hai verificato resta marcato come ipotesi o da verificare.",
+guided_scan:"Scansione guidata",guided_sub:"1) Scegli categoria di ricerca e fonte dal catalogo · 2) Apri il sito ufficiale e osserva problemi, richieste e prodotti · 3) Crea la scheda opportunità o registra una scoperta con link e data.",
+choose_category:"Categoria di ricerca",choose_source:"Fonte da consultare",step_open:"Apri la fonte e osserva",step_create:"Crea la scheda opportunità",sources_title:"Catalogo completo — Fonti da consultare",sources_note:"Collegamenti per la ricerca manuale: apri il sito ufficiale, osserva di persona e registra ciò che hai verificato. Nessuno scraping, nessun dato live e nessuna API vengono simulati.",
+new_opp:"＋ Nuova opportunità",opp_list:"Opportunità registrate",
+src_producthunt:"Lanci di nuovi prodotti digitali: osserva categorie, commenti e problemi citati.",src_appsumo:"Offerte software per creatori e piccole imprese: nota funzioni richieste.",src_gumroad:"Prodotti digitali di creatori indipendenti: formati e prezzi esposti.",src_kofi:"Shop di creatori: prodotti digitali, prezzi e descrizioni reali.",src_reddit:"Community: problemi ricorrenti e richieste esplicite degli utenti.",src_trends:"Interesse di ricerca nel tempo per parole chiave (da verificare).",
+trends_title:"Trend Scanner",trends_sub:"Monitora le tendenze che osservi tu, con periodo, fonti consultabili e punti dati inseriti manualmente.",new_trend:"＋ Nuovo trend",trend_list:"Trend monitorati",chart_title:"Andamento dai tuoi punti dati",chart_empty:"Dati insufficienti per il grafico: aggiungi almeno 2 punti nel campo «Punti dati» di un trend (formato: 2026-01:10, 2026-02:18).",chart_for:"Grafico di",
+comp_title:"Competitor Intelligence",comp_sub:"Schede concorrenti con soli dati che hai verificato. Campi vuoti = da verificare, mai inventati.",new_comp:"＋ Nuovo concorrente",comp_list:"Concorrenti",compare_title:"Confronto affiancato (seleziona 2–3)",compare_hint:"Spunta «Confronta» su 2 o 3 schede per vederle affiancate.",compare:"Confronta",field:"Campo",
+ideas_title:"Idea Generator",ideas_sub:"Motore combinatorio locale: genera 10 idee differenziate dai tuoi vincoli. Prezzi, tempi e costi sono ipotesi da validare, non dati di mercato.",gen_ideas:"✦ Genera 10 idee",manual_idea:"＋ Idea manuale",gen_result:"Idee generate (ipotesi da validare)",save_idea:"Salva in archivio",idea_saved:"Idea salvata in archivio ✓",to_lab:"Product Lab →",to_score:"Valuta score",
+f_audience:"Pubblico / cliente ideale",f_problem:"Problema da risolvere",f_format:"Formato prodotto",f_price_band:"Fascia di prezzo ipotizzata",f_name:"Nome",f_title:"Titolo",f_description:"Descrizione",f_solution:"Possibile soluzione",f_source:"Fonte",f_url:"Link verificabile (URL)",f_date:"Data di rilevazione",f_demand:"Domanda osservata",f_reliability:"Affidabilità",f_evidence:"Tipo di dato",f_notes:"Note",f_classification:"Classificazione",f_opportunity:"Opportunità commerciale",f_products:"Possibili prodotti",f_period:"Periodo di osservazione",f_sources:"Fonti consultabili (link)",f_points:"Punti dati (es. 2026-01:10, 2026-02:18)",f_site:"Sito web",f_price:"Prezzo osservato",f_features:"Funzionalità",f_target:"Target",f_strengths:"Punti di forza",f_limits:"Limiti documentati",f_reviews:"Recensioni disponibili (fonte)",f_differentiation:"Opportunità di differenziazione",f_distinctive:"Elemento distintivo",f_competitors:"Concorrenti da verificare",f_difficulty:"Difficoltà tecnica",f_time:"Tempo stimato di sviluppo",f_costs:"Costi potenziali (ipotesi)",f_channel:"Canale di vendita",f_body:"Contenuto del progetto / piano",
+cat_creator:"Creator Economy",cat_productivity:"Produttività",cat_business:"Business",cat_food:"Food & Beverage",cat_lifestyle:"Lifestyle",cat_education:"Educazione",cat_tech:"Tecnologia",cat_marketing:"Marketing",cat_protools:"Strumenti professionali",cat_hobby:"Hobby e passioni",cat_emerging:"Nicchie emergenti",cat_finance:"Finanza personale",cat_health:"Salute e benessere",cat_travel:"Viaggi",cat_home:"Casa e organizzazione",cat_family:"Genitori e famiglia",cat_sport:"Sport e fitness",cat_beauty:"Bellezza",cat_music:"Musica",cat_photo:"Fotografia e video",cat_pets:"Animali",
+st_idea:"Idea",st_working:"In lavorazione",st_ready:"Pronto",st_published:"Pubblicato",st_discarded:"Scartato",st_evaluating:"Idea",st_designing:"In lavorazione",st_active:"Idea",
+rel_high:"Alta",rel_medium:"Media",rel_low:"Bassa",
+trend_emerging:"Emergente",trend_growing:"In crescita",trend_consolidated:"Consolidata",trend_declining:"In declino",
+fmt_webapp:"Web app HTML standalone",fmt_template:"Template / kit digitale",fmt_ebook:"Ebook / guida",fmt_course:"Mini-corso",fmt_toolkit:"Toolkit / calcolatori",fmt_printable:"Stampabili / planner",fmt_software:"Software",fmt_bundle:"Bundle digitale",
+score_title:"Opportunity Score",score_sub:"Punteggio 0–100 con pesi fissi. È uno strumento di priorità, non una previsione certa di vendita.",score_pick:"Collega a idea / opportunità",score_manual:"✏️ Scrivi un titolo manuale",score_name:"Nome da valutare",score_name_ph:"Scrivi qui il titolo da valutare…",manual_name_ph:"Scrivi qui il nome del prodotto…",manual_hint:"Scegli un elemento esistente oppure scrivi il nome nel campo evidenziato: se modifichi il nome a mano, vale quello scritto.",evidence_level:"Affidabilità delle prove",score_save:"Salva punteggio",score_saved:"Punteggio salvato ✓",score_warn:"⚠ Lo score ordina le priorità in base alle tue valutazioni motivate: non garantisce vendite. Verifica sempre domanda e concorrenza sulle fonti.",
+sc_demand:"Domanda documentata",sc_demand_h:"Prove reali: richieste, ricerche, vendite osservate (max 25)",sc_diff:"Differenziazione",sc_diff_h:"Quanto sei diverso dai concorrenti verificati (max 20)",sc_feas:"Fattibilità tecnica",sc_feas_h:"Puoi costruirlo da solo, offline, in tempi ragionevoli? (max 20)",sc_econ:"Potenziale economico",sc_econ_h:"Prezzo × pubblico raggiungibile, al netto dei costi (max 20)",sc_acq:"Acquisizione clienti",sc_acq_h:"Sai dove trovare i primi clienti senza budget ads? (max 15)",reason:"Motivazione (prova o ipotesi)",
+cls_very:"Molto interessante",cls_promising:"Promettente",cls_deepen:"Da approfondire",cls_low:"Priorità bassa",
+profit_title:"Profit Calculator",profit_sub:"Calcoli live e scenari dichiarati. L'utile è prima delle imposte: non è reddito netto fiscale.",p_price:"Prezzo di vendita (€)",p_sales:"Vendite previste (unità)",p_dev:"Costi di sviluppo una tantum (€)",p_recurring:"Costi ricorrenti nel periodo (€)",p_commission:"Commissioni piattaforma (%)",p_marketing:"Marketing (€)",p_other:"Altri costi (€)",p_save:"Salva calcolo",p_saved:"Calcolo salvato ✓",r_gross:"Fatturato lordo",r_commissions:"Commissioni",r_costs:"Costi totali",r_margin:"Margine sul fatturato",r_profit:"Utile prima delle imposte",r_breakeven:"Break-even (unità da vendere)",r_never:"Mai (margine unitario ≤ 0)",scenarios:"Scenari (moltiplicatore sulle vendite previste)",sc_prudent:"Prudente ×0,5",sc_mid:"Intermedio ×1",sc_optimistic:"Ottimistico ×1,8",col_scenario:"Scenario",col_sales:"Vendite",col_gross:"Fatturato",col_profit:"Utile pre-imposte",
+lab_title:"Product Lab",lab_sub:"Trasforma un'idea o opportunità in un progetto concreto e modificabile, pronto da costruire.",lab_pick:"Parti da idea / opportunità / progetto",lab_manual:"✏️ Scrivi un nome manuale",lab_name:"Nome prodotto",lab_generate:"⚗ Genera progetto",lab_save:"Salva come progetto",lab_saved:"Progetto salvato in archivio ✓",lab_output:"Progetto generato (modificabile prima di salvare)",lab_empty:"Seleziona un elemento o scrivi un nome, poi genera il progetto.",
+launch_title:"Launch Planner",launch_sub:"Piano di lancio personalizzabile: prezzi, data, promozione e caratteristiche confermate da te.",launch_pick:"Prodotto da lanciare",launch_price:"Prezzo ordinario (€)",launch_generate:"🚀 Genera piano di lancio",launch_save:"Salva piano",launch_saved:"Piano di lancio salvato ✓",launch_output:"Piano generato (modificabile)",launch_empty:"Seleziona un prodotto e genera il piano.",mark_ready:"Segna come pronto",mark_published:"Segna come pubblicato",moved_ready:"Prodotto segnato come pronto ✓",moved_published:"Prodotto segnato come pubblicato ✓",
+archive_title:"Archivio intelligente",archive_sub:"Tutto ciò che hai salvato, persistente in questo browser. Cerca, filtra, modifica, duplica, esporta.",sec_all:"Tutto",sec_idea:"Idee",sec_opportunity:"Opportunità",sec_trend:"Trend",sec_competitor:"Concorrenti",sec_project:"Progetti",sec_ready:"Prodotti pronti",sec_published:"Prodotti pubblicati",sec_discarded:"Scartati",export_json:"Esporta backup JSON",import_json:"Importa backup JSON",export_txt:"Esporta archivio (testo)",filter_category:"Categoria",filter_status:"Stato",discard:"Scarta",restore_item:"Ripristina",move:"Sposta in",
+report_title:"Report commerciale",report_sub:"Sintesi esportabile: dashboard, migliori opportunità, progetti, calcoli e prossime azioni.",report_download:"Scarica report (HTML)",report_print:"Stampa / PDF",report_copy:"Copia report (testo)",next_actions:"Prossime azioni",
+tut_title:"Benvenuto nel laboratorio",tut_1:"1 · Scansiona: nel Market Radar apri le fonti reali, osserva problemi e richieste, poi crea schede opportunità con link e data.",tut_2:"2 · Valuta: assegna l'Opportunity Score (pesi 25/20/20/20/15) e simula i numeri nel Profit Calculator.",tut_3:"3 · Crea: genera 10 idee, trasformane una in progetto nel Product Lab e prepara il lancio con il Launch Planner.",tut_4:"4 · Archivia: tutto resta salvato in questo browser. Esporta regolarmente il backup JSON dall'Archivio.",tut_5:"Onestà dei dati: verificato, stima e ipotesi sono sempre distinti. Nessuna ricerca automatica viene simulata.",tut_start:"Inizia a esplorare",
+type_idea:"Idea",type_opportunity:"Opportunità",type_trend:"Trend",type_competitor:"Concorrente",type_project:"Progetto",type_ready:"Prodotto pronto",type_published:"Prodotto pubblicato",type_discarded:"Idea scartata",
+act_created:"Creato",act_updated:"Aggiornato",act_deleted:"Eliminato",act_scored:"Score assegnato a",act_calc:"Calcolo economico salvato",act_research:"Ricerca di mercato registrata",act_backup:"Backup esportato",act_restore:"Backup ripristinato",
+demo_opp1_t:"ESEMPIO — Scheda opportunità da sostituire",demo_opp1_d:"Record dimostrativo modificabile: cancellalo o riscrivilo con una opportunità reale osservata su una fonte, con link e data.",demo_opp2_t:"ESEMPIO — Problema ricorrente in una community",demo_opp2_d:"Esempio di come documentare una richiesta ripetuta: fonte, link verificabile, domanda osservata e possibile soluzione.",demo_trend_t:"ESEMPIO — Trend da monitorare",demo_trend_d:"Trend dimostrativo con punti dati di esempio: sostituiscili con osservazioni reali e fonti consultabili.",demo_comp_t:"ESEMPIO — Concorrente da verificare",demo_comp_d:"Scheda dimostrativa: inserisci solo prezzo, funzioni e limiti verificati sul sito ufficiale.",
+gen_for:"per",hypothesis_price:"Prezzo ipotizzato",est_time:"Tempo stimato",est_costs:"Costi potenziali (ipotesi)",
+f_observations:"Osservazioni",f_data:"Dati raccolti",f_verified_date:"Data della verifica",f_source_url:"Link alla fonte (URL)",f_format_saved:"Formato prodotto",
+storage_error:"Salvataggio nel browser non riuscito: esporta subito un backup JSON. I dati restano in memoria per questa sessione.",storage_corrupt:"Dati salvati non leggibili: l'app è partita con dati di esempio. Se hai un backup JSON, importalo dall'Archivio.",
+import_confirm_count:"Elementi nel backup",import_invalid_version:"Backup non valido: versione non supportata. I tuoi dati attuali non sono stati modificati.",import_invalid_item:"Backup non valido: un elemento è malformato o incompleto. I tuoi dati attuali non sono stati modificati.",import_invalid_url:"Backup non valido: contiene un link non sicuro. I tuoi dati attuali non sono stati modificati.",import_invalid_number:"Backup non valido: contiene valori numerici non validi. I tuoi dati attuali non sono stati modificati.",
+lab_save_new:"Salva come nuovo progetto",lab_save_edit:"Aggiorna progetto esistente",lab_updated:"Progetto aggiornato ✓",lab_mode_new:"Modalità: nuovo progetto",lab_mode_edit:"Modalità: modifica del progetto esistente",
+launch_promo_price:"Prezzo promozionale (€, facoltativo)",launch_date:"Data di lancio",launch_promo_days:"Durata promozione (giorni, facoltativa)",launch_features:"Caratteristiche confermate (solo queste saranno dichiarate)",feat_offline:"Funziona offline",feat_nosignup:"Senza registrazione",feat_nosub:"Senza abbonamento",feat_local:"Dati salvati in locale",feat_updates:"Aggiornamenti inclusi",launch_discount:"Sconto calcolato",launch_no_promo:"Nessuna promozione impostata",launch_promo_invalid:"Il prezzo promozionale deve essere inferiore al prezzo ordinario.",launch_updated:"Piano aggiornato ✓",
+score_evidence:"Evidenze raccolte (fonti, osservazioni)",score_evaluated:"Valutato il",score_reopen:"Riapri valutazione",score_saved_list:"Valutazioni salvate",score_none_saved:"Nessuna valutazione salvata.",score_indicative:"Valutazione indicativa per ordinare le priorità: non è una garanzia di successo commerciale.",
+idea_already_saved:"Idea già salvata ✓",profit_warn_negative:"Valori negativi o vuoti trattati come 0; commissioni limitate a 0–100%.",p_variable:"Costo variabile per vendita (€)",r_fixed:"Costi fissi",r_variable:"Costi variabili totali",r_unit:"Margine unitario (dopo commissioni e costi variabili)",
+restored_ok:"Elemento ripristinato ✓",discarded_ok:"Elemento scartato (categoria originale conservata) ✓",saving:"Salvataggio…",
+srcg_marketplace:"Marketplace prodotti digitali",srcg_software:"Software, app e tecnologia",srcg_template:"Template, design e risorse digitali",srcg_ebook:"Ebook, libri e formazione",srcg_trend:"Trend e ricerca di mercato",srcg_community:"Community e ricerca di problemi",srcg_social:"Social network e contenuti",srcg_creative:"Foto, video, audio e risorse creative",srcg_direct:"Piattaforme di vendita diretta",srcg_custom:"Fonti personalizzate",
+source_search:"Cerca una fonte",source_search_ph:"Cerca per nome o categoria…",select_all_visible:"Seleziona tutte (visibili)",deselect_all_visible:"Deseleziona tutte (visibili)",open_selected:"Mostra link delle fonti selezionate",selected_sources:"Fonti selezionate",open_official:"Apri sito ufficiale",no_sources_found:"Nessuna fonte trovata con questa ricerca.",no_source_selected:"Seleziona almeno una fonte.",open_many_confirm:"Stai per aprire molte schede del browser. Continuare?",custom_source_title:"Aggiungi una fonte personalizzata",custom_source_name:"Nome della fonte",custom_source_url:"Sito ufficiale (URL)",custom_source_group:"Categoria della fonte",custom_group_option:"Altra categoria personalizzata…",custom_group_name:"Nome categoria personalizzata",add_source:"＋ Aggiungi fonte",source_added:"Fonte personalizzata aggiunta ✓",source_deleted:"Fonte personalizzata eliminata",source_duplicate:"Questa fonte è già nel catalogo.",delete_source:"Elimina fonte",custom_badge:"Personalizzata",confirm_delete_source:"Eliminare questa fonte personalizzata?",
+discovery_title:"Registra una scoperta",discovery_sub:"Dopo aver consultato una fonte, salva il prodotto individuato nell'archivio del Radar come opportunità. Parte come non verificata: potrai marcarla verificata modificando la scheda dopo aver controllato le informazioni.",disc_name:"Nome del prodotto individuato",disc_source:"Fonte di provenienza",disc_category:"Categoria",disc_price:"Prezzo osservato",disc_url:"Collegamento alla pagina del prodotto (URL)",disc_date:"Data della ricerca",disc_description:"Descrizione",disc_observations:"Osservazioni personali",disc_save:"💾 Registra scoperta",disc_saved:"Scoperta registrata in archivio ✓",disc_already:"Scoperta già registrata ✓",unverified:"Non verificato",save_failed:"Salvataggio non riuscito: i dati precedenti sono rimasti intatti. Esporta un backup JSON e riprova.",selected_links_title:"Fonti selezionate — apri una per una",selected_links_sub:"Tocca ogni collegamento per aprire il sito ufficiale in una nuova scheda. Nessuna apertura automatica multipla.",
+footer:"DIGITAL PRODUCT RADAR · DIGITAL CREATOR LAB · DISCOVER. CREATE. SELL. — Offline-first, nessuna registrazione, nessuna API a pagamento. I dati restano in questo browser: esporta il backup JSON per non perderli."
+},
+en:{
+subtitle:"The intelligent lab that turns market opportunities into sellable digital products.",
+enter:"ENTER THE LAB",italiano:"🇮🇹 ITALIANO",english:"🇬🇧 ENGLISH",
+nav_dashboard:"Dashboard",nav_market:"Market Radar",nav_trends:"Trend Scanner",nav_competitors:"Competitor Intelligence",nav_ideas:"Idea Generator",nav_score:"Opportunity Score",nav_profit:"Profit Calculator",nav_lab:"Product Lab",nav_launch:"Launch Planner",nav_archive:"Archive",
+tutorial:"Tutorial",backup:"Backup",restore:"Restore",close:"Close",cancel:"Cancel",save:"Save",saved:"Saved ✓",deleted:"Deleted",duplicated:"Duplicated ✓",edit:"Edit",del:"Delete",duplicate:"Duplicate",copy:"Copy",copied:"Copied to clipboard ✓",download:"Download",search:"Search…",all:"All",yes:"Yes",no:"No",confirm_delete:"Permanently delete this item?",confirm_restore:"Restore this backup? Current data will be replaced.",required:"Please fill in the required fields.",invalid_url:"Enter a valid link starting with http:// or https://",invalid_date:"Enter a valid date.",invalid_backup:"Invalid backup file: make sure it is a JSON exported from Digital Product Radar.",backup_done:"Backup downloaded ✓",restore_done:"Backup restored ✓",demo:"EXAMPLE / DEMO",verified:"Verified data",estimate:"Estimate",hypothesis:"Hypothesis",forecast:"Forecast",to_verify:"To verify",empty:"Nothing here yet. Create the first item with the button above.",created:"Created on",updated:"Updated on",category:"Category",status:"Status",actions:"Actions",open_source:"Open source ↗",source_link:"Verifiable link",
+dash_title:"Command center",dash_sub:"Discover opportunities, design products and get them ready to sell. Fully offline, everything saved in this browser.",
+k_opp:"Opportunities found",k_ideas:"Ideas being evaluated",k_best:"Best opportunities (score ≥ 65)",k_design:"Projects in progress",k_ready:"Ready products",k_published:"Published products",
+btn_scan:"SCAN THE MARKET",btn_new_idea:"NEW IDEA",btn_analyze:"ANALYZE OPPORTUNITY",btn_compare:"COMPARE PRODUCTS",btn_lab:"OPEN PRODUCT LAB",btn_report:"BUSINESS REPORT",
+last_research:"Last market research",next_research:"Next suggested research",never:"Never recorded",recent_activity:"Recent activity",no_activity:"No activity recorded.",best_opp:"Best opportunities by score",no_best:"No scored opportunity yet: assign a score in the Opportunity Score module.",econ:"Economic indicator (last saved calculation)",econ_none:"No saved calculation: open the Profit Calculator.",econ_profit:"Forecast profit before taxes",weekly:"Weekly research checklist",weekly_note:"Honest manual mode: no automatic scan is simulated. Real research means checking the sources directly (free, no API key) below, or external services not included.",mark_research_done:"Mark today's research as done",research_done:"Research recorded ✓ Next one in 7 days.",
+wk1:"Check 2 sources (e.g. Product Hunt, Gumroad) and note 3 recurring problems",wk2:"Read 1 community (Reddit/niche forum) and save repeated requests",wk3:"Check Google Trends for 3 keywords from your ideas",wk4:"Update 1 competitor card with prices and features verified on their site",wk5:"Score at least 1 opportunity and update the Profit Calculator",
+market_title:"Market Radar",market_sub:"Record real opportunities observed on sources. Nothing is invented: whatever you have not verified stays marked as hypothesis or to verify.",
+guided_scan:"Guided scan",guided_sub:"1) Pick a research category and a source from the catalog · 2) Open the official site and observe problems, requests and products · 3) Create the opportunity card or record a discovery with link and date.",
+choose_category:"Research category",choose_source:"Source to check",step_open:"Open the source and observe",step_create:"Create the opportunity card",sources_title:"Complete catalog — Sources to check",sources_note:"Links for manual research: open the official site, observe it yourself and record what you verified. No scraping, live data or APIs are simulated.",
+new_opp:"＋ New opportunity",opp_list:"Recorded opportunities",
+src_producthunt:"New digital product launches: watch categories, comments and cited problems.",src_appsumo:"Software deals for creators and small businesses: note requested features.",src_gumroad:"Digital products by independent creators: formats and listed prices.",src_kofi:"Creator shops: digital products, prices and real descriptions.",src_reddit:"Communities: recurring problems and explicit user requests.",src_trends:"Search interest over time for keywords (to verify).",
+trends_title:"Trend Scanner",trends_sub:"Monitor trends you observe yourself, with period, checkable sources and manually entered data points.",new_trend:"＋ New trend",trend_list:"Monitored trends",chart_title:"Trend from your data points",chart_empty:"Not enough data for a chart: add at least 2 points in a trend's “Data points” field (format: 2026-01:10, 2026-02:18).",chart_for:"Chart of",
+comp_title:"Competitor Intelligence",comp_sub:"Competitor cards with only data you verified. Empty fields = to verify, never invented.",new_comp:"＋ New competitor",comp_list:"Competitors",compare_title:"Side-by-side comparison (pick 2–3)",compare_hint:"Tick “Compare” on 2 or 3 cards to see them side by side.",compare:"Compare",field:"Field",
+ideas_title:"Idea Generator",ideas_sub:"Local combinatorial engine: generates 10 differentiated ideas from your constraints. Prices, times and costs are hypotheses to validate, not market data.",gen_ideas:"✦ Generate 10 ideas",manual_idea:"＋ Manual idea",gen_result:"Generated ideas (hypotheses to validate)",save_idea:"Save to archive",idea_saved:"Idea saved to archive ✓",to_lab:"Product Lab →",to_score:"Score it",
+f_audience:"Audience / ideal customer",f_problem:"Problem to solve",f_format:"Product format",f_price_band:"Hypothesized price band",f_name:"Name",f_title:"Title",f_description:"Description",f_solution:"Possible solution",f_source:"Source",f_url:"Verifiable link (URL)",f_date:"Detection date",f_demand:"Observed demand",f_reliability:"Reliability",f_evidence:"Data type",f_notes:"Notes",f_classification:"Classification",f_opportunity:"Business opportunity",f_products:"Possible products",f_period:"Observation period",f_sources:"Checkable sources (links)",f_points:"Data points (e.g. 2026-01:10, 2026-02:18)",f_site:"Website",f_price:"Observed price",f_features:"Features",f_target:"Target",f_strengths:"Strengths",f_limits:"Documented limits",f_reviews:"Available reviews (source)",f_differentiation:"Differentiation opportunity",f_distinctive:"Distinctive element",f_competitors:"Competitors to verify",f_difficulty:"Technical difficulty",f_time:"Estimated build time",f_costs:"Potential costs (hypothesis)",f_channel:"Sales channel",f_body:"Project / plan content",
+cat_creator:"Creator Economy",cat_productivity:"Productivity",cat_business:"Business",cat_food:"Food & Beverage",cat_lifestyle:"Lifestyle",cat_education:"Education",cat_tech:"Technology",cat_marketing:"Marketing",cat_protools:"Professional tools",cat_hobby:"Hobbies & passions",cat_emerging:"Emerging niches",cat_finance:"Personal finance",cat_health:"Health & wellness",cat_travel:"Travel",cat_home:"Home & organization",cat_family:"Parents & family",cat_sport:"Sports & fitness",cat_beauty:"Beauty",cat_music:"Music",cat_photo:"Photography & video",cat_pets:"Pets",
+st_idea:"Idea",st_working:"In progress",st_ready:"Ready",st_published:"Published",st_discarded:"Discarded",st_evaluating:"Idea",st_designing:"In progress",st_active:"Idea",
+rel_high:"High",rel_medium:"Medium",rel_low:"Low",
+trend_emerging:"Emerging",trend_growing:"Growing",trend_consolidated:"Consolidated",trend_declining:"Declining",
+fmt_webapp:"Standalone HTML web app",fmt_template:"Template / digital kit",fmt_ebook:"Ebook / guide",fmt_course:"Mini-course",fmt_toolkit:"Toolkit / calculators",fmt_printable:"Printables / planner",fmt_software:"Software",fmt_bundle:"Digital bundle",
+score_title:"Opportunity Score",score_sub:"0–100 score with fixed weights. It is a prioritization tool, not a certain sales forecast.",score_pick:"Link to idea / opportunity",score_manual:"✏️ Type a manual title",score_name:"Name to score",score_name_ph:"Type the title to score here…",manual_name_ph:"Type the product name here…",manual_hint:"Pick an existing item or type the name in the highlighted field: if you edit the name by hand, the typed name is the one used.",evidence_level:"Evidence reliability",score_save:"Save score",score_saved:"Score saved ✓",score_warn:"⚠ The score ranks priorities based on your reasoned ratings: it does not guarantee sales. Always verify demand and competition on sources.",
+sc_demand:"Documented demand",sc_demand_h:"Real evidence: requests, searches, observed sales (max 25)",sc_diff:"Differentiation",sc_diff_h:"How different you are from verified competitors (max 20)",sc_feas:"Technical feasibility",sc_feas_h:"Can you build it solo, offline, in reasonable time? (max 20)",sc_econ:"Economic potential",sc_econ_h:"Price × reachable audience, net of costs (max 20)",sc_acq:"Customer acquisition",sc_acq_h:"Do you know where the first customers are, with no ad budget? (max 15)",reason:"Reasoning (evidence or hypothesis)",
+cls_very:"Very interesting",cls_promising:"Promising",cls_deepen:"Worth exploring",cls_low:"Low priority",
+profit_title:"Profit Calculator",profit_sub:"Live calculations and declared scenarios. Profit is before taxes: it is not net fiscal income.",p_price:"Sale price (€)",p_sales:"Expected sales (units)",p_dev:"One-off development costs (€)",p_recurring:"Recurring costs in the period (€)",p_commission:"Platform commissions (%)",p_marketing:"Marketing (€)",p_other:"Other costs (€)",p_save:"Save calculation",p_saved:"Calculation saved ✓",r_gross:"Gross revenue",r_commissions:"Commissions",r_costs:"Total costs",r_margin:"Margin on revenue",r_profit:"Profit before taxes",r_breakeven:"Break-even (units to sell)",r_never:"Never (unit margin ≤ 0)",scenarios:"Scenarios (multiplier on expected sales)",sc_prudent:"Prudent ×0.5",sc_mid:"Intermediate ×1",sc_optimistic:"Optimistic ×1.8",col_scenario:"Scenario",col_sales:"Sales",col_gross:"Revenue",col_profit:"Pre-tax profit",
+lab_title:"Product Lab",lab_sub:"Turn an idea or opportunity into a concrete, editable project ready to build.",lab_pick:"Start from idea / opportunity / project",lab_manual:"✏️ Type a manual name",lab_name:"Product name",lab_generate:"⚗ Generate project",lab_save:"Save as project",lab_saved:"Project saved to archive ✓",lab_output:"Generated project (editable before saving)",lab_empty:"Pick an item or type a name, then generate the project.",
+launch_title:"Launch Planner",launch_sub:"Customizable launch plan: prices, date, promotion and features confirmed by you.",launch_pick:"Product to launch",launch_price:"Regular price (€)",launch_generate:"🚀 Generate launch plan",launch_save:"Save plan",launch_saved:"Launch plan saved ✓",launch_output:"Generated plan (editable)",launch_empty:"Pick a product and generate the plan.",mark_ready:"Mark as ready",mark_published:"Mark as published",moved_ready:"Product marked as ready ✓",moved_published:"Product marked as published ✓",
+archive_title:"Smart archive",archive_sub:"Everything you saved, persistent in this browser. Search, filter, edit, duplicate, export.",sec_all:"All",sec_idea:"Ideas",sec_opportunity:"Opportunities",sec_trend:"Trends",sec_competitor:"Competitors",sec_project:"Projects",sec_ready:"Ready products",sec_published:"Published products",sec_discarded:"Discarded",export_json:"Export JSON backup",import_json:"Import JSON backup",export_txt:"Export archive (text)",filter_category:"Category",filter_status:"Status",discard:"Discard",restore_item:"Restore",move:"Move to",
+report_title:"Business report",report_sub:"Exportable summary: dashboard, best opportunities, projects, calculations and next actions.",report_download:"Download report (HTML)",report_print:"Print / PDF",report_copy:"Copy report (text)",next_actions:"Next actions",
+tut_title:"Welcome to the lab",tut_1:"1 · Scan: in Market Radar open real sources, observe problems and requests, then create opportunity cards with link and date.",tut_2:"2 · Evaluate: assign the Opportunity Score (weights 25/20/20/20/15) and simulate numbers in the Profit Calculator.",tut_3:"3 · Create: generate 10 ideas, turn one into a project in Product Lab and prepare the launch with Launch Planner.",tut_4:"4 · Archive: everything stays saved in this browser. Regularly export the JSON backup from the Archive.",tut_5:"Data honesty: verified, estimate and hypothesis are always kept distinct. No automatic research is simulated.",tut_start:"Start exploring",
+type_idea:"Idea",type_opportunity:"Opportunity",type_trend:"Trend",type_competitor:"Competitor",type_project:"Project",type_ready:"Ready product",type_published:"Published product",type_discarded:"Discarded idea",
+act_created:"Created",act_updated:"Updated",act_deleted:"Deleted",act_scored:"Score assigned to",act_calc:"Economic calculation saved",act_research:"Market research recorded",act_backup:"Backup exported",act_restore:"Backup restored",
+demo_opp1_t:"EXAMPLE — Opportunity card to replace",demo_opp1_d:"Editable demo record: delete it or rewrite it with a real opportunity observed on a source, with link and date.",demo_opp2_t:"EXAMPLE — Recurring problem in a community",demo_opp2_d:"Example of documenting a repeated request: source, verifiable link, observed demand and possible solution.",demo_trend_t:"EXAMPLE — Trend to monitor",demo_trend_d:"Demo trend with sample data points: replace them with real observations and checkable sources.",demo_comp_t:"EXAMPLE — Competitor to verify",demo_comp_d:"Demo card: enter only price, features and limits verified on the official site.",
+gen_for:"for",hypothesis_price:"Hypothesized price",est_time:"Estimated time",est_costs:"Potential costs (hypothesis)",
+f_observations:"Observations",f_data:"Collected data",f_verified_date:"Verification date",f_source_url:"Source link (URL)",f_format_saved:"Product format",
+storage_error:"Browser saving failed: export a JSON backup now. Data stays in memory for this session.",storage_corrupt:"Saved data could not be read: the app started with sample data. If you have a JSON backup, import it from the Archive.",
+import_confirm_count:"Items in backup",import_invalid_version:"Invalid backup: unsupported version. Your current data was not changed.",import_invalid_item:"Invalid backup: an item is malformed or incomplete. Your current data was not changed.",import_invalid_url:"Invalid backup: it contains an unsafe link. Your current data was not changed.",import_invalid_number:"Invalid backup: it contains invalid numeric values. Your current data was not changed.",
+lab_save_new:"Save as new project",lab_save_edit:"Update existing project",lab_updated:"Project updated ✓",lab_mode_new:"Mode: new project",lab_mode_edit:"Mode: editing existing project",
+launch_promo_price:"Promotional price (€, optional)",launch_date:"Launch date",launch_promo_days:"Promotion length (days, optional)",launch_features:"Confirmed features (only these will be claimed)",feat_offline:"Works offline",feat_nosignup:"No sign-up",feat_nosub:"No subscription",feat_local:"Data saved locally",feat_updates:"Updates included",launch_discount:"Calculated discount",launch_no_promo:"No promotion set",launch_promo_invalid:"The promotional price must be lower than the regular price.",launch_updated:"Plan updated ✓",
+score_evidence:"Collected evidence (sources, observations)",score_evaluated:"Evaluated on",score_reopen:"Reopen evaluation",score_saved_list:"Saved evaluations",score_none_saved:"No saved evaluations.",score_indicative:"Indicative evaluation for prioritization: it is not a guarantee of commercial success.",
+idea_already_saved:"Idea already saved ✓",profit_warn_negative:"Negative or empty values are treated as 0; commissions are limited to 0–100%.",p_variable:"Variable cost per sale (€)",r_fixed:"Fixed costs",r_variable:"Total variable costs",r_unit:"Unit margin (after commissions and variable costs)",
+restored_ok:"Item restored ✓",discarded_ok:"Item discarded (original type preserved) ✓",saving:"Saving…",
+srcg_marketplace:"Digital product marketplaces",srcg_software:"Software, apps and technology",srcg_template:"Templates, design and digital resources",srcg_ebook:"Ebooks, books and training",srcg_trend:"Trends and market research",srcg_community:"Communities and problem research",srcg_social:"Social networks and content",srcg_creative:"Photo, video, audio and creative resources",srcg_direct:"Direct selling platforms",srcg_custom:"Custom sources",
+source_search:"Search for a source",source_search_ph:"Search by name or category…",select_all_visible:"Select all (visible)",deselect_all_visible:"Deselect all (visible)",open_selected:"Show selected source links",selected_sources:"Selected sources",open_official:"Open official site",no_sources_found:"No source found for this search.",no_source_selected:"Select at least one source.",open_many_confirm:"You are about to open many browser tabs. Continue?",custom_source_title:"Add a custom source",custom_source_name:"Source name",custom_source_url:"Official site (URL)",custom_source_group:"Source category",custom_group_option:"Other custom category…",custom_group_name:"Custom category name",add_source:"＋ Add source",source_added:"Custom source added ✓",source_deleted:"Custom source deleted",source_duplicate:"This source is already in the catalog.",delete_source:"Delete source",custom_badge:"Custom",confirm_delete_source:"Delete this custom source?",
+discovery_title:"Record a discovery",discovery_sub:"After checking a source, save the product you found to the Radar archive as an opportunity. It starts as unverified: you can mark it verified by editing the card after checking the information.",disc_name:"Name of the product found",disc_source:"Source it came from",disc_category:"Category",disc_price:"Observed price",disc_url:"Link to the product page (URL)",disc_date:"Research date",disc_description:"Description",disc_observations:"Personal observations",disc_save:"💾 Record discovery",disc_saved:"Discovery recorded in the archive ✓",disc_already:"Discovery already recorded ✓",unverified:"Unverified",save_failed:"Saving failed: your previous data is intact. Export a JSON backup and try again.",selected_links_title:"Selected sources — open them one by one",selected_links_sub:"Tap each link to open the official site in a new tab. No automatic multiple opening.",
+footer:"DIGITAL PRODUCT RADAR · DIGITAL CREATOR LAB · DISCOVER. CREATE. SELL. — Offline-first, no sign-up, no paid APIs. Data stays in this browser: export the JSON backup so you never lose it."
+}};
+/* ---------------- constants ---------------- */
+var CATS=["creator","productivity","business","food","lifestyle","education","tech","marketing","protools","hobby","emerging","finance","health","travel","home","family","sport","beauty","music","photo","pets"];
+var TYPES=["idea","opportunity","trend","competitor","project"];
+var STATUSES=["idea","working","ready","published","discarded"];
+var FORMATS=["ebook","template","toolkit","course","webapp","software","bundle","printable"];
+var SCHEMA_VERSION=2;
+var SOURCE_GROUPS=["marketplace","software","template","ebook","trend","community","social","creative","direct"];
+var SOURCES=[
+ {id:"etsy",name:"Etsy",url:"https://www.etsy.com",group:"marketplace"},
+ {id:"kofi",name:"Ko-fi",url:"https://ko-fi.com",group:"marketplace"},
+ {id:"gumroad",name:"Gumroad",url:"https://gumroad.com",group:"marketplace"},
+ {id:"payhip",name:"Payhip",url:"https://payhip.com",group:"marketplace"},
+ {id:"creativemarket",name:"Creative Market",url:"https://creativemarket.com",group:"marketplace"},
+ {id:"envatomarket",name:"Envato Market",url:"https://market.envato.com",group:"marketplace"},
+ {id:"designbundles",name:"Design Bundles",url:"https://designbundles.net",group:"marketplace"},
+ {id:"creativefabrica",name:"Creative Fabrica",url:"https://www.creativefabrica.com",group:"marketplace"},
+ {id:"itchio",name:"itch.io",url:"https://itch.io",group:"marketplace"},
+ {id:"whop",name:"Whop",url:"https://whop.com",group:"marketplace"},
+ {id:"producthunt",name:"Product Hunt",url:"https://www.producthunt.com",group:"software"},
+ {id:"appsumo",name:"AppSumo",url:"https://appsumo.com",group:"software"},
+ {id:"g2",name:"G2",url:"https://www.g2.com",group:"software"},
+ {id:"capterra",name:"Capterra",url:"https://www.capterra.com",group:"software"},
+ {id:"alternativeto",name:"AlternativeTo",url:"https://alternativeto.net",group:"software"},
+ {id:"sourceforge",name:"SourceForge",url:"https://sourceforge.net",group:"software"},
+ {id:"github",name:"GitHub",url:"https://github.com",group:"software"},
+ {id:"gitlab",name:"GitLab",url:"https://gitlab.com",group:"software"},
+ {id:"fdroid",name:"F-Droid",url:"https://f-droid.org",group:"software"},
+ {id:"chromewebstore",name:"Chrome Web Store",url:"https://chromewebstore.google.com",group:"software"},
+ {id:"wordpressplugins",name:"WordPress Plugin Directory",url:"https://wordpress.org/plugins/",group:"software"},
+ {id:"shopifyapps",name:"Shopify App Store",url:"https://apps.shopify.com",group:"software"},
+ {id:"canvacreators",name:"Canva Creators",url:"https://www.canva.com/creators/",group:"template"},
+ {id:"figmacommunity",name:"Figma Community",url:"https://www.figma.com/community",group:"template"},
+ {id:"ui8",name:"UI8",url:"https://ui8.net",group:"template"},
+ {id:"framermarketplace",name:"Framer Marketplace",url:"https://www.framer.com/marketplace/",group:"template"},
+ {id:"webflowmarketplace",name:"Webflow Marketplace",url:"https://webflow.com/marketplace",group:"template"},
+ {id:"themeforest",name:"ThemeForest",url:"https://themeforest.net",group:"template"},
+ {id:"codecanyon",name:"CodeCanyon",url:"https://codecanyon.net",group:"template"},
+ {id:"templatemonster",name:"TemplateMonster",url:"https://www.templatemonster.com",group:"template"},
+ {id:"notionmarketplace",name:"Notion Marketplace",url:"https://www.notion.com/templates",group:"template"},
+ {id:"slidesgo",name:"Slidesgo",url:"https://slidesgo.com",group:"template"},
+ {id:"amazonkdp",name:"Amazon KDP",url:"https://kdp.amazon.com",group:"ebook"},
+ {id:"applebooks",name:"Apple Books",url:"https://www.apple.com/apple-books/",group:"ebook"},
+ {id:"googleplaybooks",name:"Google Play Books",url:"https://play.google.com/books",group:"ebook"},
+ {id:"kobowritinglife",name:"Kobo Writing Life",url:"https://www.kobo.com/writinglife",group:"ebook"},
+ {id:"udemy",name:"Udemy",url:"https://www.udemy.com",group:"ebook"},
+ {id:"skillshare",name:"Skillshare",url:"https://www.skillshare.com",group:"ebook"},
+ {id:"teachable",name:"Teachable",url:"https://teachable.com",group:"ebook"},
+ {id:"thinkific",name:"Thinkific",url:"https://www.thinkific.com",group:"ebook"},
+ {id:"podia",name:"Podia",url:"https://www.podia.com",group:"ebook"},
+ {id:"teacherspayteachers",name:"Teachers Pay Teachers",url:"https://www.teacherspayteachers.com",group:"ebook"},
+ {id:"trends",name:"Google Trends",url:"https://trends.google.com",group:"trend"},
+ {id:"explodingtopics",name:"Exploding Topics",url:"https://explodingtopics.com",group:"trend"},
+ {id:"answerthepublic",name:"AnswerThePublic",url:"https://answerthepublic.com",group:"trend"},
+ {id:"alsoasked",name:"AlsoAsked",url:"https://alsoasked.com",group:"trend"},
+ {id:"semrush",name:"Semrush",url:"https://www.semrush.com",group:"trend"},
+ {id:"ahrefs",name:"Ahrefs",url:"https://ahrefs.com",group:"trend"},
+ {id:"similarweb",name:"Similarweb",url:"https://www.similarweb.com",group:"trend"},
+ {id:"ubersuggest",name:"Ubersuggest",url:"https://neilpatel.com/ubersuggest/",group:"trend"},
+ {id:"keywordtool",name:"Keyword Tool",url:"https://keywordtool.io",group:"trend"},
+ {id:"pinteresttrends",name:"Pinterest Trends",url:"https://trends.pinterest.com",group:"trend"},
+ {id:"tiktokcreativecenter",name:"TikTok Creative Center",url:"https://ads.tiktok.com/business/creativecenter",group:"trend"},
+ {id:"metaadlibrary",name:"Meta Ad Library",url:"https://www.facebook.com/ads/library/",group:"trend"},
+ {id:"googlekeywordplanner",name:"Google Keyword Planner",url:"https://ads.google.com/home/tools/keyword-planner/",group:"trend"},
+ {id:"reddit",name:"Reddit",url:"https://www.reddit.com",group:"community"},
+ {id:"quora",name:"Quora",url:"https://www.quora.com",group:"community"},
+ {id:"indiehackers",name:"Indie Hackers",url:"https://www.indiehackers.com",group:"community"},
+ {id:"hackernews",name:"Hacker News",url:"https://news.ycombinator.com",group:"community"},
+ {id:"producthuntdiscussions",name:"Product Hunt Discussions",url:"https://www.producthunt.com/discussions",group:"community"},
+ {id:"discord",name:"Discord",url:"https://discord.com",group:"community"},
+ {id:"facebookgroups",name:"Facebook Groups",url:"https://www.facebook.com/groups/",group:"community"},
+ {id:"linkedin-community",name:"LinkedIn",url:"https://www.linkedin.com",group:"community"},
+ {id:"stackoverflow",name:"Stack Overflow",url:"https://stackoverflow.com",group:"community"},
+ {id:"youtube",name:"YouTube",url:"https://www.youtube.com",group:"social"},
+ {id:"tiktok",name:"TikTok",url:"https://www.tiktok.com",group:"social"},
+ {id:"instagram",name:"Instagram",url:"https://www.instagram.com",group:"social"},
+ {id:"pinterest",name:"Pinterest",url:"https://www.pinterest.com",group:"social"},
+ {id:"facebook",name:"Facebook",url:"https://www.facebook.com",group:"social"},
+ {id:"x",name:"X (Twitter)",url:"https://x.com",group:"social"},
+ {id:"threads",name:"Threads",url:"https://www.threads.net",group:"social"},
+ {id:"linkedin-social",name:"LinkedIn",url:"https://www.linkedin.com",group:"social"},
+ {id:"adobestock",name:"Adobe Stock",url:"https://stock.adobe.com",group:"creative"},
+ {id:"shutterstock",name:"Shutterstock",url:"https://www.shutterstock.com",group:"creative"},
+ {id:"pond5",name:"Pond5",url:"https://www.pond5.com",group:"creative"},
+ {id:"motionarray",name:"Motion Array",url:"https://motionarray.com",group:"creative"},
+ {id:"artlist",name:"Artlist",url:"https://artlist.io",group:"creative"},
+ {id:"pixabay",name:"Pixabay",url:"https://pixabay.com",group:"creative"},
+ {id:"unsplash",name:"Unsplash",url:"https://unsplash.com",group:"creative"},
+ {id:"pexels",name:"Pexels",url:"https://www.pexels.com",group:"creative"},
+ {id:"freepik",name:"Freepik",url:"https://www.freepik.com",group:"creative"},
+ {id:"shopify",name:"Shopify",url:"https://www.shopify.com",group:"direct"},
+ {id:"woocommerce",name:"WooCommerce",url:"https://woocommerce.com",group:"direct"},
+ {id:"sellfy",name:"Sellfy",url:"https://sellfy.com",group:"direct"},
+ {id:"fourthwall",name:"Fourthwall",url:"https://fourthwall.com",group:"direct"},
+ {id:"stanstore",name:"Stan Store",url:"https://stan.store",group:"direct"},
+ {id:"beacons",name:"Beacons",url:"https://beacons.ai",group:"direct"},
+ {id:"systemeio",name:"Systeme.io",url:"https://systeme.io",group:"direct"},
+ {id:"lemonsqueezy",name:"Lemon Squeezy",url:"https://www.lemonsqueezy.com",group:"direct"},
+ {id:"patreon",name:"Patreon",url:"https://www.patreon.com",group:"direct"},
+ {id:"squarespace",name:"Squarespace",url:"https://www.squarespace.com",group:"direct"}
+];
+var FIELDS={
+ opportunity:[["description","textarea"],["problem","textarea"],["audience","text"],["solution","textarea"],["source","text"],["price","text"],["url","url"],["date","date"],["demand","textarea"],["evidence","select:evidence"],["reliability","select:rel"],["observations","textarea"],["notes","textarea"]],
+ trend:[["description","textarea"],["classification","select:trend"],["audience","text"],["opportunity","textarea"],["products","textarea"],["period","text"],["source","text"],["url","url"],["verified_date","date"],["observations","textarea"],["data","textarea"],["points","text"],["reliability","select:rel"],["evidence","select:evidence"]],
+ competitor:[["description","textarea"],["site","url"],["source","text"],["url","url"],["verified_date","date"],["price","text"],["features","textarea"],["target","text"],["strengths","textarea"],["limits","textarea"],["reviews","textarea"],["observations","textarea"],["data","textarea"],["reliability","select:rel"],["differentiation","textarea"],["evidence","select:evidence"]],
+ idea:[["description","textarea"],["problem","textarea"],["audience","text"],["features","textarea"],["distinctive","textarea"],["competitors","text"],["price","text"],["difficulty","text"],["time","text"],["costs","text"],["channel","text"],["evidence","select:evidence"],["notes","textarea"]],
+ project:[["description","textarea"],["body","textarea"],["format","text"],["price","text"],["channel","text"],["url","url"],["notes","textarea"]]
+};
+var ICONS={
+ dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 L18 6"/></svg>',
+ market:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21 L16.5 16.5"/></svg>',
+ trends:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L9 11 L13 14 L21 5"/><path d="M15 5 H21 V11"/></svg>',
+ competitors:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="9" r="3.4"/><circle cx="16.5" cy="9" r="3.4"/><path d="M3 20c.8-3 2.8-4.4 5-4.4S12.2 17 13 20M13.5 15.8c2.9-.5 6.2 1 7.3 4.2"/></svg>',
+ ideas:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>',
+ score:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>',
+ profit:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>',
+ lab:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M11 3v5.5L5.6 18a2.4 2.4 0 0 0 2.1 3.5h8.6A2.4 2.4 0 0 0 18.4 18L13 8.5V3"/><path d="M8 15h8"/></svg>',
+ launch:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15c5-3.5 7-8.5 7-12-3.5 0-8.5 2-12 7l-3 8 8-3z"/><circle cx="14.5" cy="9.5" r="2"/><path d="M5 15c-1.5.5-3 3-3 6 3 0 5.5-1.5 6-3"/></svg>',
+ archive:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg>'};
+var NAV=[["dashboard","g-violet"],["market","g-teal"],["trends","g-blue"],["competitors","g-pink"],["ideas","g-yellow"],["score","g-fuchsia"],["profit","g-green"],["lab","g-orange"],["launch","g-fuchsia"],["archive","g-blue"]];
+function logoSVG(size){return '<svg class="'+(size||"logo3d")+'" viewBox="0 0 200 200" role="img" aria-label="Digital Product Radar logo"><defs>'
++'<radialGradient id="lg1" cx="35%" cy="28%" r="85%"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="45%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#1e1b6e"/></radialGradient>'
++'<linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14e0c8"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#e935c1"/></linearGradient>'
++'<linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>'
++'<circle cx="100" cy="100" r="88" fill="url(#lg1)"/><circle cx="100" cy="100" r="88" fill="none" stroke="url(#lg2)" stroke-width="7"/>'
++'<circle cx="100" cy="100" r="64" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3"/><circle cx="100" cy="100" r="17" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>'
++'<path d="M100 100 L100 36 M100 100 L156 132 M100 100 L46 128" stroke="rgba(255,255,255,.35)" stroke-width="3"/>'
++'<g class="sweep"><path d="M100 100 L100 16 A84 84 0 0 1 159 41 Z" fill="rgba(20,224,200,.5)"/></g>'
++'<circle class="blip" cx="138" cy="66" r="9" fill="#ffd21f" stroke="#fff" stroke-width="3"/><circle class="blip" cx="66" cy="132" r="7" fill="#e935c1" stroke="#fff" stroke-width="3" style="animation-delay:.7s"/><circle class="blip" cx="128" cy="140" r="6" fill="#14e0c8" stroke="#fff" stroke-width="3" style="animation-delay:1.3s"/>'
++'<ellipse cx="72" cy="48" rx="46" ry="22" fill="url(#lg3)" opacity=".55" transform="rotate(-24 72 48)"/>'
++'<circle cx="100" cy="100" r="11" fill="#fff"/><circle cx="100" cy="100" r="6" fill="#e935c1"/></svg>';}
+/* ---------------- state ---------------- */
+function uid(){return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function todayISO(){return new Date().toISOString().slice(0,10);}
+function seedItems(){var now=Date.now();return [
+ {id:uid(),type:"opportunity",titleKey:"demo_opp1_t",category:"creator",status:"idea",demo:true,score:null,created:now,updated:now,fields:{descriptionKey:"demo_opp1_d",evidence:"hypothesis",reliability:"low"}},
+ {id:uid(),type:"opportunity",titleKey:"demo_opp2_t",category:"protools",status:"idea",demo:true,score:null,created:now,updated:now,fields:{descriptionKey:"demo_opp2_d",evidence:"hypothesis",reliability:"low"}},
+ {id:uid(),type:"trend",titleKey:"demo_trend_t",category:"tech",status:"idea",demo:true,score:null,created:now,updated:now,fields:{descriptionKey:"demo_trend_d",classification:"emerging",points:"2026-01:10, 2026-02:16, 2026-03:24, 2026-04:31",evidence:"hypothesis"}},
+ {id:uid(),type:"competitor",titleKey:"demo_comp_t",category:"business",status:"idea",demo:true,score:null,created:now,updated:now,fields:{descriptionKey:"demo_comp_d"}}];}
+function defaultState(){return {version:SCHEMA_VERSION,lang:"it",entered:false,tutorialSeen:false,items:seedItems(),activity:[],calc:null,checklist:{last:null,done:[false,false,false,false,false]},sourcePrefs:normalizeSourcePrefs(null,false)};}
+var state=defaultState(), memoryFallback=false;
+/* ---- schema v2: type = original category, status = operational state ---- */
+function safeUrl(u){if(!u)return "";try{var x=new URL(String(u).trim());return (x.protocol==="http:"||x.protocol==="https:")?x.href:"";}catch(e){return "";}}
+function validDateStr(v){if(!v)return true;var d=new Date(v);return !isNaN(d.getTime());}
+function clampNum(v,min,max,def){var n=Number(v);if(!isFinite(n))return def;return Math.max(min,Math.min(max,n));}
+function mapLegacyStatus(rawType,rawStatus,fields){
+ if(STATUSES.indexOf(rawStatus)>-1)return rawStatus;
+ if(rawType==="ready")return "ready";
+ if(rawType==="published")return "published";
+ if(rawType==="discarded")return "discarded";
+ if(rawStatus==="designing")return "working";
+ if(rawType==="project")return "working";
+ return "idea";
+}
+function mapLegacyType(rawType,rawStatus,fields){
+ if(TYPES.indexOf(rawType)>-1)return rawType;
+ if(rawType==="ready"||rawType==="published")return "project";
+ if(rawType==="discarded")return (fields&&fields.body)?"project":"idea";
+ return null;
+}
+function normalizeScoreDetail(sd,total){
+ if(!sd||typeof sd!=="object"||Array.isArray(sd))return null;
+ var vals=Array.isArray(sd.values)?sd.values.slice(0,5):[];
+ while(vals.length<5)vals.push(0);
+ vals=vals.map(function(v){return Math.round(clampNum(v,0,100,0));});
+ var reasons=Array.isArray(sd.reasons)?sd.reasons.slice(0,5).map(function(r){return String(r==null?"":r);}):[];
+ while(reasons.length<5)reasons.push("");
+ return {values:vals,reasons:reasons,weights:[25,20,20,20,15],
+  total:(total!=null?total:computeScore(vals)),
+  reliability:["high","medium","low"].indexOf(sd.reliability)>-1?sd.reliability:"medium",
+  evidence:String(sd.evidence==null?"":sd.evidence),
+  evaluatedAt:isFinite(Number(sd.evaluatedAt))?Number(sd.evaluatedAt):Date.now()};
+}
+function normalizeItem(raw,seen,strict){
+ function fail(code){if(strict)throw new Error(code);return null;}
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return fail("item");
+ var fields=(raw.fields&&typeof raw.fields==="object"&&!Array.isArray(raw.fields))?raw.fields:{};
+ if(raw.fields!=null&&(typeof raw.fields!=="object"||Array.isArray(raw.fields)))return fail("item");
+ var cleanFields={};
+ for(var k in fields){if(!Object.prototype.hasOwnProperty.call(fields,k))continue;
+  var v=fields[k];
+  if(v==null)continue;
+  if(typeof v==="object")return fail("item");
+  cleanFields[k]=String(v);
+ }
+ for(var ui=0;ui<3;ui++){var uk=["url","site","source_url"][ui];
+  if(cleanFields[uk]){var su=safeUrl(cleanFields[uk]);if(!su){if(strict)throw new Error("url");delete cleanFields[uk];}else cleanFields[uk]=su;}
+ }
+ for(var di=0;di<2;di++){var dk=["date","verified_date"][di];
+  if(cleanFields[dk]&&!validDateStr(cleanFields[dk])){if(strict)throw new Error("item");delete cleanFields[dk];}
+ }
+ var type=mapLegacyType(raw.type,raw.status,cleanFields);
+ if(!type)return fail("item");
+ var title=typeof raw.title==="string"?raw.title.trim():"";
+ var titleKey=typeof raw.titleKey==="string"&&/^[a-z0-9_]+$/i.test(raw.titleKey)?raw.titleKey:null;
+ if(!title&&!titleKey)return fail("item");
+ var id=typeof raw.id==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(raw.id)?raw.id:null;
+ if(!id||seen[id])id=uid();
+ seen[id]=true;
+ var score=null;
+ if(raw.score!=null){if(!isFinite(Number(raw.score)))return fail("number");score=Math.round(clampNum(raw.score,0,100,0));}
+ var created=isFinite(Number(raw.created))?Number(raw.created):Date.now();
+ var updated=isFinite(Number(raw.updated))?Number(raw.updated):created;
+ var status=mapLegacyStatus(raw.type,raw.status,cleanFields);
+ var prevStatus=STATUSES.indexOf(raw.prevStatus)>-1&&raw.prevStatus!=="discarded"?raw.prevStatus:null;
+ var item={id:id,type:type,category:CATS.indexOf(raw.category)>-1?raw.category:"creator",
+  status:status,prevStatus:prevStatus,demo:raw.demo===true,score:score,
+  created:created,updated:updated,fields:cleanFields};
+ if(title)item.title=title; else item.titleKey=titleKey;
+ if(raw.legacyType&&typeof raw.legacyType==="string")item.legacyType=raw.legacyType;
+ else if(raw.type!==type)item.legacyType=raw.type;
+ var sd=normalizeScoreDetail(raw.scoreDetail,score);
+ if(sd){item.scoreDetail=sd;if(item.score==null)item.score=sd.total;}
+ return item;
+}
+function normalizeCalc(c){
+ if(!c||typeof c!=="object"||Array.isArray(c))return null;
+ function n(k){var v=Number(c[k]);return isFinite(v)?Math.max(0,v):0;}
+ return {price:n("price"),sales:Math.floor(n("sales")),dev:n("dev"),recurring:n("recurring"),
+  commission:clampNum(c.commission,0,100,0),marketing:n("marketing"),other:n("other"),variable:n("variable"),
+  profit:isFinite(Number(c.profit))?Number(c.profit):0,
+  breakeven:(c.breakeven==null||!isFinite(Number(c.breakeven)))?null:Math.max(0,Math.round(Number(c.breakeven)))};
+}
+function normalizeSourcePrefs(p,strict){
+ var out={selected:[],custom:[],search:"",scanCat:"creator",scanSource:"producthunt"};
+ if(p==null)return out;
+ if(typeof p!=="object"||Array.isArray(p)){if(strict)throw new Error("item");return out;}
+ if(p.custom!=null&&!Array.isArray(p.custom)){if(strict)throw new Error("item");p=Object.assign({},p,{custom:[]});}
+ var builtin={};SOURCES.forEach(function(x){builtin[x.id]=true;});
+ var seenId={},seenKey={};
+ (Array.isArray(p.custom)?p.custom:[]).forEach(function(c){
+  function bad(code){if(strict)throw new Error(code);}
+  if(!c||typeof c!=="object"||Array.isArray(c)){bad("item");return;}
+  var name=typeof c.name==="string"?c.name.trim():"";
+  var url=safeUrl(c.url);
+  var group=typeof c.group==="string"?c.group:"";
+  var groupOk=SOURCE_GROUPS.indexOf(group)>-1||(/^custom:.{1,60}$/.test(group)&&group.slice(7).trim().length>0);
+  if(!name||name.length>80){bad("item");return;}
+  if(!url){bad("url");return;}
+  if(!groupOk){bad("item");return;}
+  var key=(name.toLowerCase()+"|"+url.toLowerCase());
+  if(seenKey[key])return;
+  var id=typeof c.id==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(c.id)&&!builtin[c.id]?c.id:null;
+  if(!id||seenId[id])id="custom-"+uid();
+  seenId[id]=true;seenKey[key]=true;
+  out.custom.push({id:id,name:name,url:url,group:group,custom:true});
+ });
+ var validIds={};SOURCES.forEach(function(x){validIds[x.id]=true;});
+ out.custom.forEach(function(c){validIds[c.id]=true;});
+ if(p.selected!=null&&!Array.isArray(p.selected)){if(strict)throw new Error("item");}
+ var seenSel={};
+ (Array.isArray(p.selected)?p.selected:[]).forEach(function(id){
+  if(typeof id==="string"&&validIds[id]&&!seenSel[id]){seenSel[id]=true;out.selected.push(id);}
+ });
+ if(typeof p.search==="string")out.search=p.search.slice(0,80);
+ if(CATS.indexOf(p.scanCat)>-1)out.scanCat=p.scanCat;
+ if(typeof p.scanSource==="string"&&validIds[p.scanSource])out.scanSource=p.scanSource;
+ else if(out.selected.length)out.scanSource=out.selected[0];
+ return out;
+}
+function normalizeState(p,strict){
+ function fail(code){if(strict)throw new Error(code);return null;}
+ if(!p||typeof p!=="object"||Array.isArray(p))return fail("item");
+ if(!Array.isArray(p.items))return fail("item");
+ var seen={},items=[];
+ for(var i=0;i<p.items.length;i++){var it=normalizeItem(p.items[i],seen,strict);if(it)items.push(it);}
+ var checklist={last:null,done:[false,false,false,false,false]};
+ if(p.checklist&&typeof p.checklist==="object"){
+  if(p.checklist.last&&validDateStr(p.checklist.last))checklist.last=String(p.checklist.last).slice(0,10);
+  if(Array.isArray(p.checklist.done))checklist.done=[0,1,2,3,4].map(function(j){return p.checklist.done[j]===true;});
+ }
+ var activity=[];
+ if(Array.isArray(p.activity))activity=p.activity.filter(function(a){return a&&typeof a==="object"&&typeof a.key==="string";})
+  .slice(0,30).map(function(a){return {key:a.key,title:String(a.title||""),at:isFinite(Number(a.at))?Number(a.at):Date.now()};});
+ return {version:SCHEMA_VERSION,lang:p.lang==="en"?"en":"it",entered:p.entered===true,
+  tutorialSeen:p.tutorialSeen===true,items:items,activity:activity,
+  calc:normalizeCalc(p.calc),checklist:checklist,sourcePrefs:normalizeSourcePrefs(p.sourcePrefs,strict)};
+}
+function validateBackup(p){
+ var inner=null;
+ if(p&&typeof p==="object"&&!Array.isArray(p)&&p.app==="digital-product-radar"){
+  if(p.schemaVersion!==1&&p.schemaVersion!==2)throw new Error("version");
+  inner=p.state;
+ }else if(p&&typeof p==="object"&&!Array.isArray(p)&&(p.version===1||p.version===2)){
+  inner=p;
+ }else throw new Error("version");
+ return normalizeState(inner,true);
+}
+var storageCorrupt=false,lastPersistToast=0;
+function load(){
+ try{
+  var raw=localStorage.getItem(STORE_KEY);
+  if(raw){
+   var p=JSON.parse(raw);
+   var inner=(p&&p.app==="digital-product-radar")?p.state:p;
+   var migrated=normalizeState(inner,false);
+   if(migrated){state=migrated;state.entered=false;if(!persist())storageCorrupt=true;}
+   else storageCorrupt=true;
+  }
+ }catch(e){memoryFallback=true;storageCorrupt=true;}
+}
+function persist(silent){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true;}
+ catch(e){
+  memoryFallback=true;
+  var now=Date.now();
+  if(!silent&&now-lastPersistToast>8000){lastPersistToast=now;
+   setTimeout(function(){try{toast(t("storage_error"),true);}catch(x){}},50);}
+  return false;
+ }
+}
+function snapshotState(){return JSON.parse(JSON.stringify(state));}
+function commitOrRollback(previous){
+ if(persist(true))return true;
+ state=previous;
+ try{toast(t("save_failed"),true);}catch(x){}
+ return false;
+}
+var view="dashboard", genIdeas=[], compareIds=[], scoreSelectedId="", archiveFilter={section:"all",q:"",cat:"all",status:"all"}, marketFilter="all", editingId=null, labDraft=null, launchDraft=null, confirmCb=null;
+function t(k){return (I18N[state.lang]&&I18N[state.lang][k])||I18N.it[k]||k;}
+function locale(){return state.lang==="it"?"it-IT":"en-GB";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmtDate(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d))return esc(iso);return new Intl.DateTimeFormat(locale(),{day:"2-digit",month:"short",year:"numeric"}).format(d);}
+function fmtMoney(n){return new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(isFinite(n)?n:0);}
+function fmtNum(n){return new Intl.NumberFormat(locale()).format(isFinite(n)?n:0);}
+function itemTitle(it){return it.titleKey?t(it.titleKey):(it.title||"—");}
+function itemDesc(it){var f=it.fields||{};return f.descriptionKey?t(f.descriptionKey):(f.description||"");}
+function byId(id){return state.items.filter(function(x){return x.id===id;})[0];}
+function logAct(key,title){state.activity.unshift({key:key,title:title||"",at:Date.now()});state.activity=state.activity.slice(0,30);}
+function toast(msg,err){var el=document.getElementById("toast");el.textContent=msg;el.className=err?"show err":"show";clearTimeout(el._h);el._h=setTimeout(function(){el.className="";},3200);}
+function badge(txt,cls){return '<span class="badge '+(cls||"")+'">'+esc(txt)+'</span>';}
+function evidenceBadge(v){if(!v)return badge(t("to_verify"),"low");var map={unverified:["unverified","low"],verified:["verified","good"],estimate:["estimate","mid"],hypothesis:["hypothesis","low"],forecast:["forecast","mid"]};var m=map[v]||["to_verify","low"];return badge(t(m[0]),m[1]);}
+function scoreClass(s){if(s>=80)return t("cls_very");if(s>=65)return t("cls_promising");if(s>=50)return t("cls_deepen");return t("cls_low");}
+function catOptions(sel,allOpt){var h=allOpt?'<option value="all"'+(sel==="all"?" selected":"")+'>'+t("all")+'</option>':"";return h+CATS.map(function(c){return '<option value="'+c+'"'+(sel===c?" selected":"")+'>'+t("cat_"+c)+'</option>';}).join("");}
+function langToggle(){return '<div class="lang-toggle" role="group" aria-label="Language"><button data-action="lang" data-lang="it" class="'+(state.lang==="it"?"on":"")+'">'+t("italiano")+'</button><button data-action="lang" data-lang="en" class="'+(state.lang==="en"?"on":"")+'">'+t("english")+'</button></div>';}
+/* ---------------- splash & shell ---------------- */
+function renderSplash(){
+ document.getElementById("splash").innerHTML='<div class="splash-card"><div class="splash-lang">'+langToggle()+'</div>'
+ +logoSVG("logo3d")
+ +'<div class="brand-small">Digital Creator Lab</div>'
+ +'<h1 class="mega">DIGITAL<br>PRODUCT RADAR</h1>'
+ +'<div class="payoff"><b>DISCOVER.</b> <b>CREATE.</b> <b>SELL.</b></div>'
+ +'<p class="subtitle">'+t("subtitle")+'</p>'
+ +'<button class="btn big" data-action="enter">'+t("enter")+' →</button></div>';
+}
+function render(){
+ document.documentElement.lang=state.lang;
+ renderSplash();
+ document.getElementById("splash").className=state.entered?"hide":"";
+ var app=document.getElementById("app");app.className=state.entered?"show":"";
+ if(!state.entered)return;
+ var nav=NAV.map(function(n){return '<button data-action="nav" data-view="'+n[0]+'" class="'+(view===n[0]?"on":"")+'" title="'+t("nav_"+n[0])+'"><span class="tile '+n[1]+'">'+ICONS[n[0]]+'</span><span>'+t("nav_"+n[0])+'</span></button>';}).join("");
+ document.getElementById("app-wrap").innerHTML=
+ '<div class="topbar">'+logoSVG("mini-logo")+'<div><h2>DIGITAL PRODUCT RADAR</h2><div class="pay">DISCOVER. CREATE. SELL.</div></div><div class="spacer"></div>'
+ +'<button class="btn ghost sm" data-action="tutorial">? '+t("tutorial")+'</button>'+langToggle()+'</div>'
+ +'<div class="layout"><nav class="side" aria-label="Menu">'+nav+'</nav><main id="view">'+VIEWS[view]()+'</main></div>'
+ +'<p class="meta" style="margin-top:26px;text-align:center">'+t("footer")+'</p>';
+ bindView();
+}
+function head(titleKey,subKey){return '<div class="view-head"><h3>'+t(titleKey)+'</h3><p>'+t(subKey)+'</p></div>';}
+function itemCard(it,extra){
+ var f=it.fields||{};
+ var h='<div class="card item-card"><div class="row"><h4 style="flex:1;min-width:160px">'+esc(itemTitle(it))+'</h4>'
+ +(it.demo?badge(t("demo"),"demo"):"")+(it.score!=null?'<span class="score-pill">'+it.score+'/100</span>':"")+'</div>'
+ +'<div class="row" style="gap:6px">'+badge(t("type_"+it.type))+badge(t("cat_"+(it.category||"creator")))+badge(t("st_"+(STATUSES.indexOf(it.status)>-1?it.status:"idea")))+evidenceBadge(f.evidence)+'</div>';
+ var d=itemDesc(it);if(d)h+='<p>'+esc(d)+'</p>';
+ if(f.problem)h+='<p><b>'+t("f_problem")+':</b> '+esc(f.problem)+'</p>';
+ if(f.audience||f.target)h+='<p><b>'+t("f_audience")+':</b> '+esc(f.audience||f.target)+'</p>';
+ if(f.price)h+='<p><b>'+t("f_price")+':</b> '+esc(f.price)+'</p>';
+ if(f.demand)h+='<p><b>'+t("f_demand")+':</b> '+esc(f.demand)+'</p>';
+ if(f.classification)h+='<p>'+badge(t("trend_"+f.classification),"mid")+'</p>';
+ if(f.source)h+='<p><b>'+t("f_source")+':</b> '+esc(f.source)+'</p>';
+ if(f.observations)h+='<p><b>'+t("f_observations")+':</b> '+esc(f.observations)+'</p>';
+ if(f.data)h+='<p><b>'+t("f_data")+':</b> '+esc(f.data)+'</p>';
+ if(f.reliability)h+='<p><b>'+t("f_reliability")+':</b> '+esc(t("rel_"+f.reliability))+'</p>';
+ if(it.scoreDetail)h+='<p class="meta">★ '+t("score_evaluated")+' '+fmtDate(new Date(it.scoreDetail.evaluatedAt).toISOString())+' · '+it.scoreDetail.values.join(" / ")+' · '+t("evidence_level")+': '+esc(t("rel_"+it.scoreDetail.reliability))+'</p>';
+ var safeU=safeUrl(f.url),safeS=safeUrl(f.site);
+ if(safeU)h+='<p><a href="'+esc(safeU)+'" target="_blank" rel="noopener noreferrer">'+t("open_source")+' ↗</a> <span class="meta">'+esc(safeU)+'</span></p>';
+ if(safeS)h+='<p><a href="'+esc(safeS)+'" target="_blank" rel="noopener noreferrer">'+t("f_site")+' ↗</a> <span class="meta">'+esc(safeS)+'</span></p>';
+ h+='<p class="meta">'+t("created")+' '+fmtDate(new Date(it.created).toISOString())+(f.date?' · '+t("f_date")+': '+fmtDate(f.date):"")+(f.verified_date?' · '+t("f_verified_date")+': '+fmtDate(f.verified_date):"")+'</p>';
+ h+='<div class="row" style="margin-top:10px">'+(extra||"")
+ +'<button class="btn ghost sm" data-action="edit" data-id="'+it.id+'">✎ '+t("edit")+'</button>'
+ +'<button class="btn ghost sm" data-action="duplicate" data-id="'+it.id+'">⧉ '+t("duplicate")+'</button>'
+ +'<button class="btn danger sm" data-action="delete" data-id="'+it.id+'">🗑 '+t("del")+'</button></div></div>';
+ return h;
+}
+function counts(){var c={opp:0,ideas:0,best:0,design:0,ready:0,published:0};
+ state.items.forEach(function(it){
+  if(it.status!=="discarded"&&it.type==="opportunity")c.opp++;
+  if(it.status!=="discarded"&&it.type==="idea")c.ideas++;
+  if(it.score!=null&&it.score>=65&&it.status!=="discarded")c.best++;
+  if(it.type==="project"&&(it.status==="working"||it.status==="idea"))c.design++;
+  if(it.status==="ready")c.ready++;
+  if(it.status==="published")c.published++;
+ });return c;}
+/* ---------------- dashboard ---------------- */
+function viewDashboard(){
+ var c=counts();
+ var kpis=[[c.opp,"k_opp"],[c.ideas,"k_ideas"],[c.best,"k_best"],[c.design,"k_design"],[c.ready,"k_ready"],[c.published,"k_published"]].map(function(k){
+  return '<div class="card kpi" style="margin:0"><div class="num">'+fmtNum(k[0])+'</div><div class="lbl">'+t(k[1])+'</div></div>';}).join("");
+ var best=state.items.filter(function(i){return i.score!=null;}).sort(function(a,b){return b.score-a.score;}).slice(0,5);
+ var bestHtml=best.length?best.map(function(i){return '<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span><b>'+esc(itemTitle(i))+'</b> <span class="meta">· '+t("cat_"+i.category)+' · '+scoreClass(i.score)+'</span></span><span class="score-pill">'+i.score+'/100</span></div>';}).join(""):'<p class="meta">'+t("no_best")+'</p>';
+ var act=state.activity.length?'<ul class="activity">'+state.activity.slice(0,8).map(function(a){return '<li>'+t(a.key)+(a.title?' — <b>'+esc(a.title)+'</b>':"")+' <span class="meta">· '+fmtDate(new Date(a.at).toISOString())+'</span></li>';}).join("")+'</ul>':'<p class="meta">'+t("no_activity")+'</p>';
+ var last=state.checklist.last,next=null;
+ if(last){var d=new Date(last);d.setDate(d.getDate()+7);next=d.toISOString();}
+ var econ=state.calc?'<div class="result-num">'+fmtMoney(state.calc.profit)+'</div><p class="meta">'+t("econ_profit")+' · '+fmtNum(state.calc.sales)+' × '+fmtMoney(state.calc.price)+'</p>':'<p class="meta">'+t("econ_none")+'</p>';
+ var checks=[1,2,3,4,5].map(function(n,i){return '<label class="check'+(state.checklist.done[i]?" done":"")+'"><input type="checkbox" data-check="'+i+'"'+(state.checklist.done[i]?" checked":"")+'><span>'+t("wk"+n)+'</span></label>';}).join("");
+ return head("dash_title","dash_sub")
+ +'<div class="grid kpis" style="margin-bottom:16px">'+kpis+'</div>'
+ +'<div class="card"><div class="radar-box">'+logoSVG("radar-svg")+'</div>'
+ +'<div class="quick" style="justify-content:center;margin-top:14px">'
+ +'<button class="btn big" data-action="nav" data-view="market">◎ '+t("btn_scan")+'</button>'
+ +'<button class="btn gold" data-action="nav" data-view="ideas">✦ '+t("btn_new_idea")+'</button>'
+ +'<button class="btn" data-action="nav" data-view="score">★ '+t("btn_analyze")+'</button>'
+ +'<button class="btn teal" data-action="nav" data-view="competitors">⚖ '+t("btn_compare")+'</button>'
+ +'<button class="btn" data-action="nav" data-view="lab">⚗ '+t("btn_lab")+'</button>'
+ +'<button class="btn ghost" data-action="report">▤ '+t("btn_report")+'</button></div></div>'
+ +'<div class="grid cols2"><div class="card"><h4>★ '+t("best_opp")+'</h4>'+bestHtml+'</div>'
+ +'<div class="card"><h4>€ '+t("econ")+'</h4>'+econ+'<button class="btn sm" data-action="nav" data-view="profit">'+t("nav_profit")+' →</button></div></div>'
+ +'<div class="grid cols2"><div class="card"><h4>🗓 '+t("weekly")+'</h4><div class="note info">'+t("weekly_note")+'</div>'
+ +'<p class="meta">'+t("last_research")+': <b>'+(last?fmtDate(last):t("never"))+'</b> · '+t("next_research")+': <b>'+(next?fmtDate(next):"—")+'</b></p>'+checks
+ +'<button class="btn teal sm" data-action="research-done" style="margin-top:6px">✓ '+t("mark_research_done")+'</button></div>'
+ +'<div class="card"><h4>◷ '+t("recent_activity")+'</h4>'+act+'</div></div>';
+}
+/* ---------------- market ---------------- */
+function allSources(){return SOURCES.concat((state.sourcePrefs&&state.sourcePrefs.custom)||[]);}
+function sourceById(id){return allSources().filter(function(x){return x.id===id;})[0]||null;}
+function sourceGroupLabel(group){
+ if(group&&group.indexOf("custom:")===0)return group.slice(7);
+ return t("srcg_"+group);
+}
+function sourceGroupOrder(){
+ var order=SOURCE_GROUPS.slice();
+ allSources().forEach(function(x){if(order.indexOf(x.group)===-1)order.push(x.group);});
+ return order;
+}
+function visibleSources(){
+ var q=((state.sourcePrefs&&state.sourcePrefs.search)||"").trim().toLowerCase();
+ var all=allSources();
+ if(!q)return all;
+ return all.filter(function(x){
+  var gl=sourceGroupLabel(x.group).toLowerCase();
+  var glIt=(I18N.it["srcg_"+x.group]||"").toLowerCase();
+  var glEn=(I18N.en["srcg_"+x.group]||"").toLowerCase();
+  return x.name.toLowerCase().indexOf(q)>-1||gl.indexOf(q)>-1||glIt.indexOf(q)>-1||glEn.indexOf(q)>-1||x.url.toLowerCase().indexOf(q)>-1;
+ });
+}
+function sourceOptions(sel){
+ return sourceGroupOrder().map(function(g){
+  var items=allSources().filter(function(x){return x.group===g;});
+  if(!items.length)return "";
+  return '<optgroup label="'+esc(sourceGroupLabel(g))+'">'
+   +items.map(function(x){return '<option value="'+esc(x.id)+'"'+(sel===x.id?" selected":"")+'>'+esc(x.name)+'</option>';}).join("")
+   +'</optgroup>';
+ }).join("");
+}
+function sourceDomain(url){return String(url||"").replace(/^https?:\/\//,"").replace(/\/$/,"");}
+var lastDiscoverySave={key:"",at:0};
+function viewMarket(){
+ var prefs=state.sourcePrefs||normalizeSourcePrefs(null,false);
+ var all=allSources(),visible=visibleSources();
+ var selected={};(prefs.selected||[]).forEach(function(id){selected[id]=true;});
+ var groupsHtml=sourceGroupOrder().map(function(g){
+  var items=visible.filter(function(x){return x.group===g;});
+  if(!items.length)return "";
+  var cards=items.map(function(x){
+   return '<div class="source-card" data-source-card="'+esc(x.id)+'">'
+   +'<label class="source-check"><input type="checkbox" data-source-check="'+esc(x.id)+'"'+(selected[x.id]?" checked":"")+' aria-label="'+esc(x.name)+'"><span><b>'+esc(x.name)+'</b><small>'+esc(sourceDomain(x.url))+'</small></span></label>'
+   +'<div class="row"><a class="btn teal sm" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+t("open_official")+' ↗</a>'
+   +(x.custom?badge(t("custom_badge"),"demo")+'<button class="btn danger sm" data-action="source-delete" data-id="'+esc(x.id)+'">🗑 '+t("delete_source")+'</button>':"")
+   +'</div></div>';
+  }).join("");
+  return '<h5 class="source-group-title">'+esc(sourceGroupLabel(g))+' <span class="badge">'+items.length+'</span></h5><div class="source-grid">'+cards+'</div>';
+ }).join("");
+ var list=state.items.filter(function(i){return i.type==="opportunity"&&(marketFilter==="all"||i.category===marketFilter);});
+ var groupOpts=SOURCE_GROUPS.map(function(g){return '<option value="'+g+'">'+esc(t("srcg_"+g))+'</option>';}).join("")
+  +'<option value="custom">'+esc(t("custom_group_option"))+'</option>';
+ return head("market_title","market_sub")
+ +'<div class="card"><h4>◎ '+t("guided_scan")+'</h4><p class="meta" style="margin-top:0">'+t("guided_sub")+'</p>'
+ +'<div class="form-grid"><div class="field"><label class="fl">'+t("choose_category")+'</label><select id="scan-cat">'+catOptions(prefs.scanCat)+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("choose_source")+'</label><select id="scan-src">'+sourceOptions(prefs.scanSource)+'</select></div></div>'
+ +'<div class="row"><button class="btn teal" data-action="scan-open">1 · '+t("step_open")+' ↗</button>'
+ +'<button class="btn" data-action="scan-create">2 · '+t("step_create")+'</button></div></div>'
+ +'<div class="card"><h4>🧭 '+t("sources_title")+' ('+all.length+')</h4><div class="note info">'+t("sources_note")+'</div>'
+ +'<div class="source-toolbar"><div class="field" style="margin:0"><label class="fl" for="source-search">'+t("source_search")+'</label>'
+ +'<input type="search" id="source-search" value="'+esc(prefs.search||"")+'" placeholder="'+esc(t("source_search_ph"))+'"></div>'
+ +'<div class="row"><button class="btn ghost sm" data-action="sources-select-all">✓ '+t("select_all_visible")+'</button>'
+ +'<button class="btn ghost sm" data-action="sources-deselect-all">✕ '+t("deselect_all_visible")+'</button>'
+ +'<button class="btn gold sm" data-action="sources-open-selected">↗ '+t("open_selected")+'</button></div></div>'
+ +'<p class="meta" id="source-count" style="margin:12px 0 4px"><b>'+t("selected_sources")+': '+(prefs.selected||[]).length+' / '+all.length+'</b></p>'
+ +(visible.length?groupsHtml:'<div class="empty">'+t("no_sources_found")+'</div>')
+ +'</div>'
+ +'<div class="card"><h4>＋ '+t("custom_source_title")+'</h4><div class="form-grid">'
+ +'<div class="field"><label class="fl">'+t("custom_source_name")+' *</label><input type="text" id="custom-source-name" maxlength="80"></div>'
+ +'<div class="field"><label class="fl">'+t("custom_source_url")+' *</label><input type="url" id="custom-source-url" placeholder="https://…"></div>'
+ +'<div class="field"><label class="fl">'+t("custom_source_group")+'</label><select id="custom-source-group">'+groupOpts+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("custom_group_name")+'</label><input type="text" id="custom-group-name" maxlength="60"></div></div>'
+ +'<button class="btn gold" data-action="source-add">'+t("add_source")+'</button></div>'
+ +'<div class="card"><h4>🔎 '+t("discovery_title")+'</h4><p class="meta" style="margin-top:0">'+t("discovery_sub")+'</p><div class="form-grid">'
+ +'<div class="field"><label class="fl">'+t("disc_name")+' *</label><input type="text" id="disc-name"></div>'
+ +'<div class="field"><label class="fl">'+t("disc_source")+'</label><select id="disc-source">'+sourceOptions(prefs.scanSource)+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("disc_category")+'</label><select id="disc-cat">'+catOptions(prefs.scanCat)+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("disc_price")+'</label><input type="text" id="disc-price"></div>'
+ +'<div class="field"><label class="fl">'+t("disc_url")+'</label><input type="url" id="disc-url" placeholder="https://…"></div>'
+ +'<div class="field"><label class="fl">'+t("disc_date")+'</label><input type="date" id="disc-date" value="'+todayISO()+'"></div></div>'
+ +'<div class="field"><label class="fl">'+t("disc_description")+'</label><textarea id="disc-description"></textarea></div>'
+ +'<div class="field"><label class="fl">'+t("disc_observations")+'</label><textarea id="disc-observations"></textarea></div>'
+ +'<button class="btn big" data-action="discovery-save">'+t("disc_save")+'</button></div>'
+ +'<div class="row" style="margin-bottom:14px"><h4 style="margin:0;font-size:19px">'+t("opp_list")+' ('+list.length+')</h4><div class="spacer"></div>'
+ +'<select id="market-filter" style="width:auto" aria-label="'+t("filter_category")+'">'+catOptions(marketFilter,true)+'</select>'
+ +'<button class="btn gold" data-action="new" data-type="opportunity">'+t("new_opp")+'</button></div>'
+ +(list.length?'<div class="grid cols2">'+list.map(function(i){return itemCard(i,'<button class="btn sm" data-action="goto-score" data-id="'+i.id+'">★ '+t("to_score")+'</button>');}).join("")+'</div>':'<div class="card empty">'+t("empty")+'</div>');
+}
+/* ---------------- trends ---------------- */
+function parsePoints(s){if(!s)return[];return s.split(",").map(function(p){var m=p.trim().split(":");return{label:(m[0]||"").trim(),v:parseFloat(m[1])};}).filter(function(p){return p.label&&isFinite(p.v);});}
+function trendChart(it){
+ var pts=parsePoints((it.fields||{}).points);
+ if(pts.length<2)return '<div class="note">'+t("chart_empty")+'</div>';
+ var W=640,H=220,P=36,max=Math.max.apply(null,pts.map(function(p){return p.v;})),min=Math.min.apply(null,pts.map(function(p){return p.v;}));
+ if(max===min){max+=1;min-=1;}
+ var xy=pts.map(function(p,i){return [P+i*(W-2*P)/(pts.length-1),H-P-(p.v-min)/(max-min)*(H-2*P)];});
+ var line=xy.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+ var dots=xy.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#ffd21f" stroke="#fff" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(H-10)+'" fill="#cfd2ff" font-size="12" text-anchor="middle">'+esc(pts[i].label)+'</text><text x="'+p[0]+'" y="'+(p[1]-12)+'" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">'+fmtNum(pts[i].v)+'</text>';}).join("");
+ return '<p class="meta">'+t("chart_for")+' <b>'+esc(itemTitle(it))+'</b> · '+badge(t("hypothesis"),"low")+'</p>'
+ +'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#14e0c8"/><stop offset="100%" stop-color="#e935c1"/></linearGradient></defs>'
+ +'<path d="M'+P+' '+(H-P)+' H'+(W-P)+'" stroke="rgba(255,255,255,.35)" stroke-width="2"/>'
+ +'<polyline points="'+line+'" fill="none" stroke="url(#cg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+dots+'</svg>';
+}
+function viewTrends(){
+ var list=state.items.filter(function(i){return i.type==="trend";});
+ var withPts=list.filter(function(i){return parsePoints((i.fields||{}).points).length>=2;})[0];
+ return head("trends_title","trends_sub")
+ +'<div class="row" style="margin-bottom:14px"><h4 style="margin:0;font-size:19px">'+t("trend_list")+' ('+list.length+')</h4><div class="spacer"></div><button class="btn gold" data-action="new" data-type="trend">'+t("new_trend")+'</button></div>'
+ +'<div class="card"><h4>↗ '+t("chart_title")+'</h4>'+(withPts?trendChart(withPts):'<div class="note">'+t("chart_empty")+'</div>')+'</div>'
+ +(list.length?'<div class="grid cols2">'+list.map(function(i){return itemCard(i);}).join("")+'</div>':'<div class="card empty">'+t("empty")+'</div>');
+}
+/* ---------------- competitors ---------------- */
+function viewCompetitors(){
+ var list=state.items.filter(function(i){return i.type==="competitor";});
+ var sel=compareIds.map(byId).filter(Boolean).slice(0,3);
+ var cmp="";
+ if(sel.length>=2){
+  var rows=["price","features","target","strengths","limits","reviews","source","verified_date","observations","data","reliability","differentiation"];
+  cmp='<div class="card"><h4>⚖ '+t("compare_title")+'</h4><div class="table-scroll"><table><tr><th>'+t("field")+'</th>'+sel.map(function(i){return '<th>'+esc(itemTitle(i))+'</th>';}).join("")+'</tr>'
+  +rows.map(function(r){return '<tr><th>'+t("f_"+r)+'</th>'+sel.map(function(i){var v=(i.fields||{})[r];return '<td>'+(v?esc(v):'<span class="meta">'+t("to_verify")+'</span>')+'</td>';}).join("")+'</tr>';}).join("")
+  +'</table></div></div>';
+ }else cmp='<div class="card"><h4>⚖ '+t("compare_title")+'</h4><p class="meta" style="margin:0">'+t("compare_hint")+'</p></div>';
+ return head("comp_title","comp_sub")
+ +'<div class="row" style="margin-bottom:14px"><h4 style="margin:0;font-size:19px">'+t("comp_list")+' ('+list.length+')</h4><div class="spacer"></div><button class="btn gold" data-action="new" data-type="competitor">'+t("new_comp")+'</button></div>'
+ +(list.length?'<div class="grid cols2">'+list.map(function(i){
+   var extra='<label class="check" style="margin:0;padding:7px 11px"><input type="checkbox" data-compare="'+i.id+'"'+(compareIds.indexOf(i.id)>-1?" checked":"")+'><span>'+t("compare")+'</span></label>';
+   return itemCard(i,extra);}).join("")+'</div>':'<div class="card empty">'+t("empty")+'</div>')
+ +cmp;
+}
+/* ---------------- idea generator (local combinatorial engine) ---------------- */
+var GEN={
+it:{angles:[
+ ["{N} Sprint","Versione essenziale e velocissima: risolve il problema in una sessione guidata di 15 minuti, senza configurazioni.","Flusso guidato in 3 passi, salvataggio locale, risultato esportabile","Niente account, niente abbonamento: un file, un prezzo, finito","Bassa","3–5 giorni"],
+ ["{N} Pro Kit","Kit completo con modelli pronti, checklist e calcolatori per chi vuole risultati professionali senza partire da zero.","12 modelli pronti, checklist operative, calcolatori integrati, guida rapida","Modelli già compilati con esempi reali del settore","Media","1–2 settimane"],
+ ["{N} Planner 30 Giorni","Percorso giornaliero di 30 giorni che trasforma il problema in una routine semplice e misurabile.","Calendario 30 giorni, promemoria locali, progressi visibili, report finale","Metodo a micro-passi: 10 minuti al giorno","Bassa","4–6 giorni"],
+ ["{N} Calculator","Calcolatore specializzato che mostra numeri chiari, scenari e break-even prima di decidere.","Input guidati, scenari prudente/intermedio/ottimistico, export risultati","Numeri trasparenti con ipotesi dichiarate, non promesse","Media","5–8 giorni"],
+ ["{N} Dashboard","Pannello di controllo personale: tutto in una schermata, dati salvati nel browser, zero cloud obbligatorio.","Dashboard, archivio ricercabile, filtri, backup JSON","Offline-first e privacy totale: i dati restano sul dispositivo","Media-alta","2–3 settimane"],
+ ["{N} Checklist Pack","Raccolta di checklist professionali stampabili e compilabili per non dimenticare mai i passaggi critici.","Checklist per fase, versione stampabile, note personali, duplicazione liste","Checklist nate da errori reali, con sezione «errori da evitare»","Bassa","2–4 giorni"],
+ ["{N} Template Studio","Studio di modelli modificabili: parti da una base professionale e personalizzala in pochi minuti.","Libreria modelli, editor semplice, anteprima live, export","Anteprima immediata e testi già scritti da adattare","Media","1–2 settimane"],
+ ["{N} Audit Rapido","Autovalutazione guidata con punteggio motivato e piano d'azione prioritario personalizzato.","Questionario intelligente, score 0–100, piano d'azione, report scaricabile","Punteggio trasparente con pesi dichiarati e motivazioni","Media","6–9 giorni"],
+ ["{N} Mini Corso Pratico","Mini-corso essenziale: lezioni brevi, esercizi applicati e modelli scaricabili, senza teoria inutile.","6 lezioni brevi, esercizi, modelli, quiz finale","Ogni lezione finisce con un risultato concreto già applicato","Media","2 settimane"],
+ ["{N} Automator Lite","Piccola automazione locale che elimina il lavoro ripetitivo più odiato dal pubblico scelto.","Generatore automatico, preset salvabili, output copiabile/esportabile","Automatizza in locale: nessun costo API, nessun dato inviato fuori","Media-alta","2–3 settimane"]],
+ names:{creator:"Creator",productivity:"Focus",business:"Business",food:"Bar & Food",lifestyle:"Life",education:"Study",tech:"Tech",marketing:"Marketing",protools:"Pro Tools",hobby:"Passion",emerging:"Next Niche",finance:"Finanza",health:"Benessere",travel:"Viaggi",home:"Casa",family:"Famiglia",sport:"Sport",beauty:"Beauty",music:"Musica",photo:"Foto & Video",pets:"Pet"},
+ channels:["Ko-fi","Gumroad","GitHub Pages + Ko-fi","Ko-fi + social organico"],costs:"0–50 € (ipotesi: dominio/tool grafici gratuiti possibili)"},
+en:{angles:[
+ ["{N} Sprint","Essential, ultra-fast version: solves the problem in one guided 15-minute session, zero setup.","3-step guided flow, local saving, exportable result","No account, no subscription: one file, one price, done","Low","3–5 days"],
+ ["{N} Pro Kit","Complete kit with ready templates, checklists and calculators for professional results without starting from scratch.","12 ready templates, operational checklists, built-in calculators, quick guide","Templates pre-filled with real industry examples","Medium","1–2 weeks"],
+ ["{N} 30-Day Planner","30-day daily path that turns the problem into a simple, measurable routine.","30-day calendar, local reminders, visible progress, final report","Micro-step method: 10 minutes a day","Low","4–6 days"],
+ ["{N} Calculator","Specialized calculator showing clear numbers, scenarios and break-even before deciding.","Guided inputs, prudent/intermediate/optimistic scenarios, result export","Transparent numbers with declared assumptions, not promises","Medium","5–8 days"],
+ ["{N} Dashboard","Personal control panel: everything on one screen, data saved in the browser, no forced cloud.","Dashboard, searchable archive, filters, JSON backup","Offline-first and total privacy: data stays on the device","Medium-high","2–3 weeks"],
+ ["{N} Checklist Pack","Printable, fillable professional checklists so critical steps are never forgotten.","Phase checklists, printable version, personal notes, list duplication","Checklists born from real mistakes, with a “mistakes to avoid” section","Low","2–4 days"],
+ ["{N} Template Studio","Editable template studio: start from a professional base and customize it in minutes.","Template library, simple editor, live preview, export","Instant preview and pre-written copy to adapt","Medium","1–2 weeks"],
+ ["{N} Quick Audit","Guided self-assessment with a reasoned score and a personalized priority action plan.","Smart questionnaire, 0–100 score, action plan, downloadable report","Transparent score with declared weights and reasoning","Medium","6–9 days"],
+ ["{N} Practical Mini-Course","Essential mini-course: short lessons, applied exercises and downloadable templates, no useless theory.","6 short lessons, exercises, templates, final quiz","Every lesson ends with a concrete result already applied","Medium","2 weeks"],
+ ["{N} Automator Lite","Small local automation that removes the repetitive work your audience hates most.","Automatic generator, savable presets, copyable/exportable output","Automates locally: no API costs, no data sent anywhere","Medium-high","2–3 weeks"]],
+ names:{creator:"Creator",productivity:"Focus",business:"Business",food:"Bar & Food",lifestyle:"Life",education:"Study",tech:"Tech",marketing:"Marketing",protools:"Pro Tools",hobby:"Passion",emerging:"Next Niche",finance:"Money",health:"Wellness",travel:"Travel",home:"Home",family:"Family",sport:"Sport",beauty:"Beauty",music:"Music",photo:"Photo & Video",pets:"Pets"},
+ channels:["Ko-fi","Gumroad","GitHub Pages + Ko-fi","Ko-fi + organic social"],costs:"€0–50 (hypothesis: free domain/graphics tools possible)"}};
+function generateIdeas(cat,audience,problem,format,band){
+ var g=GEN[state.lang]||GEN.it, base=g.names[cat]||"Radar";
+ var aud=audience||(state.lang==="it"?"creatori indipendenti":"independent creators");
+ var prob=problem||(state.lang==="it"?"perdere tempo in attività ripetitive senza un sistema":"wasting time on repetitive tasks without a system");
+ var prices={"9-19":[9,12,15,19],"19-39":[19,24,29,39],"39-79":[39,49,59,79],"79+":[79,99,129,149]}[band]||[19,24,29,39];
+ return g.angles.map(function(a,i){
+  var name=a[0].replace("{N}",base);
+  return {title:name,category:cat,status:"idea",fields:{
+   description:a[1]+" ("+t("fmt_"+format)+")",
+   problem:prob,audience:aud,features:a[2],distinctive:a[3],
+   competitors:t("to_verify")+" — Product Hunt / Gumroad / Ko-fi",
+   price:fmtMoney(prices[i%prices.length])+" ("+t("hypothesis")+")",
+   difficulty:a[4],time:a[5]+" ("+t("estimate")+")",costs:g.costs,
+   channel:g.channels[i%g.channels.length],evidence:"hypothesis"}};});
+}
+function viewIdeas(){
+ var fmtOpts=FORMATS.map(function(f){return '<option value="'+f+'">'+t("fmt_"+f)+'</option>';}).join("");
+ var bands=[["9-19","€9–19"],["19-39","€19–39"],["39-79","€39–79"],["79+","€79+"]].map(function(b){return '<option value="'+b[0]+'"'+(b[0]==="19-39"?" selected":"")+'>'+b[1]+'</option>';}).join("");
+ var res=genIdeas.length?'<h4 style="font-size:19px;margin:20px 0 12px">'+t("gen_result")+' ('+genIdeas.length+')</h4><div class="grid cols2">'
+  +genIdeas.map(function(g,i){
+    var f=g.fields;
+    return '<div class="card item-card"><div class="row"><h4 style="flex:1">'+(i+1)+'. '+esc(g.title)+'</h4>'+badge(t("hypothesis"),"low")+'</div>'
+    +'<p>'+esc(f.description)+'</p>'
+    +'<p><b>'+t("f_problem")+':</b> '+esc(f.problem)+'<br><b>'+t("f_audience")+':</b> '+esc(f.audience)
+    +'<br><b>'+t("f_features")+':</b> '+esc(f.features)+'<br><b>'+t("f_distinctive")+':</b> '+esc(f.distinctive)
+    +'<br><b>'+t("f_competitors")+':</b> '+esc(f.competitors)+'<br><b>'+t("hypothesis_price")+':</b> '+esc(f.price)
+    +'<br><b>'+t("f_difficulty")+':</b> '+esc(f.difficulty)+' · <b>'+t("est_time")+':</b> '+esc(f.time)
+    +'<br><b>'+t("est_costs")+':</b> '+esc(f.costs)+'<br><b>'+t("f_channel")+':</b> '+esc(f.channel)+'</p>'
+    +'<div class="row"><button class="btn gold sm" data-action="save-gen" data-i="'+i+'"'+(g.savedId?' disabled':'')+'>'+(g.savedId?'✓ '+t("idea_already_saved"):'💾 '+t("save_idea"))+'</button></div></div>';}).join("")+'</div>':"";
+ return head("ideas_title","ideas_sub")
+ +'<div class="card"><div class="form-grid">'
+ +'<div class="field"><label class="fl">'+t("category")+'</label><select id="gen-cat">'+catOptions("creator")+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("f_audience")+'</label><input type="text" id="gen-aud" placeholder="'+(state.lang==="it"?"es. baristi e piccoli locali":"e.g. bartenders and small venues")+'"></div>'
+ +'<div class="field"><label class="fl">'+t("f_problem")+'</label><input type="text" id="gen-prob" placeholder="'+(state.lang==="it"?"es. calcolare costi e margini dei cocktail":"e.g. calculating cocktail costs and margins")+'"></div>'
+ +'<div class="field"><label class="fl">'+t("f_format")+'</label><select id="gen-fmt">'+fmtOpts+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("f_price_band")+'</label><select id="gen-band">'+bands+'</select></div></div>'
+ +'<div class="row"><button class="btn big" data-action="generate-ideas">'+t("gen_ideas")+'</button>'
+ +'<button class="btn ghost" data-action="new" data-type="idea">'+t("manual_idea")+'</button></div></div>'+res;
+}
+/* ---------------- score ---------------- */
+var SCORE_DEFS=[["demand",25],["diff",20],["feas",20],["econ",20],["acq",15]];
+function computeScore(vals){var total=0;SCORE_DEFS.forEach(function(d,i){total+=Math.max(0,Math.min(100,vals[i]||0))/100*d[1];});return Math.round(total);}
+function viewScore(){
+ var pick=state.items.filter(function(i){return i.type==="idea"||i.type==="opportunity";});
+ var selected=scoreSelectedId?byId(scoreSelectedId):null;
+ var sd=selected&&selected.scoreDetail?selected.scoreDetail:null;
+ var opts='<option value="">'+t("score_manual")+'</option>'+pick.map(function(i){return '<option value="'+i.id+'"'+(selected&&selected.id===i.id?" selected":"")+'>'+esc(itemTitle(i))+(i.score!=null?" ("+i.score+"/100)":"")+'</option>';}).join("");
+ var sliders=SCORE_DEFS.map(function(d,i){
+  var sv=sd?sd.values[i]:50;
+  return '<div class="field"><label class="fl">'+t("sc_"+d[0])+' · max '+d[1]+' — <span class="meta">'+t("sc_"+d[0]+"_h")+'</span></label>'
+  +'<div class="slider-row"><input type="range" min="0" max="100" value="'+sv+'" data-score="'+i+'" aria-label="'+t("sc_"+d[0])+'"><div class="slider-val" id="sv-'+i+'">'+sv+'</div></div>'
+  +'<input type="text" data-reason="'+i+'" placeholder="'+t("reason")+'" value="'+esc(sd?sd.reasons[i]:"")+'"></div>';}).join("");
+ var rel=["high","medium","low"].map(function(r){return '<option value="'+r+'"'+(((sd&&sd.reliability)||"medium")===r?" selected":"")+'>'+t("rel_"+r)+'</option>';}).join("");
+ var savedList=state.items.filter(function(i){return i.scoreDetail;}).sort(function(a,b){return b.scoreDetail.evaluatedAt-a.scoreDetail.evaluatedAt;});
+ var savedHtml=savedList.length?savedList.map(function(i){return '<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span><b>'+esc(itemTitle(i))+'</b> <span class="meta">· '+i.score+'/100 · '+i.scoreDetail.values.join(" / ")+' · '+t("score_evaluated")+' '+fmtDate(new Date(i.scoreDetail.evaluatedAt).toISOString())+'</span></span><button class="btn ghost sm" data-action="goto-score" data-id="'+i.id+'">'+t("score_reopen")+'</button></div>';}).join(""):'<p class="meta">'+t("score_none_saved")+'</p>';
+ return head("score_title","score_sub")
+ +'<div class="note">'+t("score_warn")+'<br><b>'+t("score_indicative")+'</b></div>'
+ +'<div class="grid cols2" style="align-items:start"><div class="card">'
+ +'<div class="field"><label class="fl">'+t("score_pick")+'</label><select id="score-item">'+opts+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("score_name")+'</label><input type="text" id="score-name" class="'+(selected?"":"manual-active")+'" value="'+esc(selected?itemTitle(selected):"")+'" placeholder="'+t("score_name_ph")+'"><div class="meta manual-hint">'+t("manual_hint")+'</div></div>'
+ +sliders
+ +'<div class="field"><label class="fl">'+t("score_evidence")+'</label><textarea id="score-evidence" placeholder="'+t("score_evidence")+'">'+esc(sd?sd.evidence:"")+'</textarea></div>'
+ +'<div class="field"><label class="fl">'+t("evidence_level")+'</label><select id="score-rel">'+rel+'</select></div>'
+ +'<button class="btn big" data-action="save-score">★ '+t("score_save")+'</button></div>'
+ +'<div class="card" style="text-align:center"><div class="big-score" id="score-total">50</div>'
+ +'<div class="badge good" id="score-cls" style="font-size:14px;padding:8px 16px;margin-top:10px">'+scoreClass(50)+'</div>'
+ +'<p class="meta" id="score-break" style="margin-top:14px"></p></div></div>'
+ +'<div class="card"><h4>★ '+t("score_saved_list")+'</h4>'+savedHtml+'</div>';
+}
+/* ---------------- profit ---------------- */
+function profitCalc(p){
+ function nn(v){var n=Number(v);return isFinite(n)?Math.max(0,n):0;}
+ var price=nn(p.price),sales=Math.floor(nn(p.sales)),comm=clampNum(p.commission,0,100,0),variable=nn(p.variable);
+ var fixed=nn(p.dev)+nn(p.recurring)+nn(p.marketing)+nn(p.other);
+ function run(s){var gross=price*s,fees=gross*comm/100,varCosts=variable*s,costs=fixed+fees+varCosts,profit=gross-costs;
+  return {sales:s,gross:gross,fees:fees,varCosts:varCosts,costs:costs,profit:profit,margin:gross>0?profit/gross*100:0};}
+ var main=run(sales),unit=price*(1-comm/100)-variable;
+ var be=unit>0?Math.ceil(fixed/unit):null;
+ return {main:main,breakeven:be,unit:unit,fixed:fixed,variable:variable,
+  scenarios:[run(Math.round(sales*0.5)),run(sales),run(Math.round(sales*1.8))]};
+}
+function viewProfit(){
+ var c=state.calc||{price:19,sales:100,dev:200,recurring:0,commission:10,marketing:100,other:0,variable:0};
+ function inp(id,key,val,step){return '<div class="field"><label class="fl">'+t(key)+'</label><input type="number" min="0" step="'+(step||"1")+'" id="'+id+'" value="'+val+'" data-profit="1"></div>';}
+ return head("profit_title","profit_sub")
+ +'<div class="grid cols2" style="align-items:start"><div class="card"><div class="form-grid">'
+ +inp("p-price","p_price",c.price,"0.5")+inp("p-sales","p_sales",c.sales)
+ +inp("p-dev","p_dev",c.dev)+inp("p-recurring","p_recurring",c.recurring)
+ +inp("p-commission","p_commission",c.commission,"0.5")+inp("p-marketing","p_marketing",c.marketing)
+ +inp("p-other","p_other",c.other)+inp("p-variable","p_variable",c.variable||0,"0.5")
+ +'</div><p class="meta" id="profit-warn"></p><button class="btn big" data-action="save-profit">💾 '+t("p_save")+'</button></div>'
+ +'<div><div class="card" id="profit-results"></div><div class="card" id="profit-scenarios"></div></div></div>';
+}
+function readProfit(){function v(id){var el=document.getElementById(id);return el?parseFloat(el.value)||0:0;}
+ return {price:v("p-price"),sales:v("p-sales"),dev:v("p-dev"),recurring:v("p-recurring"),commission:v("p-commission"),marketing:v("p-marketing"),other:v("p-other"),variable:v("p-variable")};}
+function renderProfit(){
+ var raw=readProfit(),r=profitCalc(raw),m=r.main;
+ var warn=document.getElementById("profit-warn");
+ if(warn){var bad=Object.keys(raw).some(function(k){return !(raw[k]>=0)||(k==="commission"&&raw[k]>100);});
+  warn.textContent=bad?t("profit_warn_negative"):"";}
+ function row(lbl,val,big){return '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span class="meta" style="font-size:14px">'+lbl+'</span><span class="'+(big?"result-num":"")+'" style="font-weight:850">'+val+'</span></div>';}
+ document.getElementById("profit-results").innerHTML='<h4>€ '+t("nav_profit")+'</h4>'
+ +row(t("r_gross"),fmtMoney(m.gross))+row(t("r_commissions"),"− "+fmtMoney(m.fees))
+ +row(t("r_fixed"),"− "+fmtMoney(r.fixed))
+ +row(t("r_variable"),"− "+fmtMoney(m.varCosts))
+ +row(t("r_costs"),"− "+fmtMoney(m.costs))
+ +row(t("r_unit"),fmtMoney(r.unit))
+ +row(t("r_margin"),new Intl.NumberFormat(locale(),{maximumFractionDigits:1}).format(m.margin)+" %")
+ +row(t("r_profit"),fmtMoney(m.profit),true)
+ +row(t("r_breakeven"),r.breakeven==null?t("r_never"):fmtNum(r.breakeven));
+ var names=["sc_prudent","sc_mid","sc_optimistic"];
+ document.getElementById("profit-scenarios").innerHTML='<h4>'+t("scenarios")+'</h4><div class="table-scroll"><table><tr><th>'+t("col_scenario")+'</th><th>'+t("col_sales")+'</th><th>'+t("col_gross")+'</th><th>'+t("col_profit")+'</th></tr>'
+ +r.scenarios.map(function(s,i){return '<tr><td><b>'+t(names[i])+'</b></td><td>'+fmtNum(s.sales)+'</td><td>'+fmtMoney(s.gross)+'</td><td><b>'+fmtMoney(s.profit)+'</b></td></tr>';}).join("")
+ +'</table></div><p class="meta">'+badge(t("forecast"),"mid")+'</p>';
+}
+/* ---------------- product lab ---------------- */
+var LAB_FORMATS={
+ ebook:{it:["Struttura capitoli: problema → metodo → esempi → esercizi → checklist finale","Ogni capitolo: obiettivo, contenuto, esempio concreto, azione immediata","Impaginazione: copertina, indice cliccabile, note a piè di pagina, bibliografia/fonti","Formati di consegna da confermare: PDF e/o EPUB, leggibile su smartphone","Versione premium (ipotesi): workbook compilabile + template collegati"],
+       en:["Chapter structure: problem → method → examples → exercises → final checklist","Every chapter: goal, content, concrete example, immediate action","Layout: cover, clickable contents, footnotes, bibliography/sources","Delivery formats to confirm: PDF and/or EPUB, readable on smartphone","Premium version (hypothesis): fillable workbook + linked templates"]},
+ template:{it:["Libreria modelli: elenco modelli inclusi, per quale caso d'uso ciascuno","Ogni modello: campi guidati, esempio compilato, istruzioni in 3 passi","Personalizzazione: colori, logo, testi segnaposto chiaramente marcati","Formati di consegna da confermare: file modificabili + PDF di anteprima","Versione premium (ipotesi): pacchetto modelli avanzati + aggiornamenti"],
+       en:["Template library: list of included templates and the use case for each","Every template: guided fields, filled example, 3-step instructions","Customization: colors, logo, clearly marked placeholder text","Delivery formats to confirm: editable files + preview PDF","Premium version (hypothesis): advanced template pack + updates"]},
+ toolkit:{it:["Strumenti inclusi: calcolatori, checklist e generatori, uno per problema","Ogni strumento: input guidati, risultato spiegato, ipotesi dichiarate","Flusso: scegli strumento → inserisci dati → ottieni risultato esportabile","Consegna da confermare: file unico o cartella con strumenti separati","Versione premium (ipotesi): scenari avanzati + report esportabili"],
+       en:["Included tools: calculators, checklists and generators, one per problem","Every tool: guided inputs, explained result, declared assumptions","Flow: pick a tool → enter data → get an exportable result","Delivery to confirm: single file or folder with separate tools","Premium version (hypothesis): advanced scenarios + exportable reports"]},
+ course:{it:["Programma lezioni: modulo → lezione breve → esercizio applicato → verifica","Ogni lezione: obiettivo misurabile, contenuto essenziale, compito pratico","Materiali: slide/appunti, modelli scaricabili, quiz di fine modulo","Erogazione da confermare: video, audio o testo; accesso e durata dichiarati","Versione premium (ipotesi): sessioni di revisione + certificato di completamento"],
+       en:["Lesson plan: module → short lesson → applied exercise → check","Every lesson: measurable goal, essential content, practical assignment","Materials: slides/notes, downloadable templates, end-of-module quiz","Delivery to confirm: video, audio or text; access and duration declared","Premium version (hypothesis): review sessions + completion certificate"]},
+ webapp:{it:["Architettura: benvenuto → dashboard → modulo principale → archivio → backup","MVP: flusso principale completo, salvataggio locale, ricerca/filtri, export JSON","Specifiche da confermare prima di dichiararle: offline, registrazione, API, lingue","UX: pulsanti grandi, feedback immediato, tutorial riapribile, responsive","Versione premium (ipotesi): report avanzati, automazioni locali, aggiornamenti"],
+       en:["Architecture: welcome → dashboard → main module → archive → backup","MVP: complete main flow, local saving, search/filters, JSON export","Specs to confirm before claiming them: offline, sign-up, APIs, languages","UX: big buttons, immediate feedback, reopenable tutorial, responsive","Premium version (hypothesis): advanced reports, local automations, updates"]},
+ software:{it:["Requisiti: sistema operativo, installazione, primo avvio guidato","Moduli: funzioni principali, impostazioni, import/export dati, backup","Qualità: gestione errori, aggiornamenti, compatibilità versioni precedenti","Licenza e supporto da confermare: durata, dispositivi, canale assistenza","Versione premium (ipotesi): funzioni pro + supporto prioritario"],
+       en:["Requirements: operating system, installation, guided first run","Modules: main features, settings, data import/export, backup","Quality: error handling, updates, backward compatibility","License and support to confirm: duration, devices, support channel","Premium version (hypothesis): pro features + priority support"]},
+ bundle:{it:["Componenti del bundle: elenco prodotti inclusi e valore di ciascuno","Ordine d'uso consigliato: da dove iniziare, percorso in 3 fasi","Coerenza: stessa identità grafica, nomi file chiari, indice generale","Consegna da confermare: ZIP unico o download separati, peso totale","Versione premium (ipotesi): bundle esteso + bonus esclusivo"],
+       en:["Bundle components: list of included products and the value of each","Recommended order of use: where to start, 3-phase path","Consistency: same visual identity, clear file names, master index","Delivery to confirm: single ZIP or separate downloads, total size","Premium version (hypothesis): extended bundle + exclusive bonus"]},
+ printable:{it:["Pagine incluse: elenco fogli, formato e margini di stampa","Ogni foglio: titolo, campi compilabili, esempio d'uso","Versioni da confermare: A4/Letter, colore e bianco-nero, compilabile a schermo","Istruzioni di stampa brevi incluse nel file","Versione premium (ipotesi): pacchetto stagionale + versioni personalizzabili"],
+       en:["Included pages: sheet list, size and print margins","Every sheet: title, fillable fields, usage example","Versions to confirm: A4/Letter, color and black-and-white, fillable on screen","Short printing instructions included in the file","Premium version (hypothesis): seasonal pack + customizable versions"]}
+};
+function labText(name,cat,audience,problem,desc,format){
+ var it=state.lang==="it",fmt=t("fmt_"+format);
+ var spec=(LAB_FORMATS[format]||LAB_FORMATS.webapp)[it?"it":"en"];
+ var L=it?{
+  title:"Progetto prodotto",category:"Categoria",identity:"IDENTITÀ",finalName:"Nome definitivo",
+  personality:"Personalità: professionale, colorata, immediata. Payoff da testare con il pubblico prima del lancio.",
+  commercial:"DESCRIZIONE COMMERCIALE",target:"TARGET",problem:"PROBLEMA RISOLTO",
+  structure:"STRUTTURA DEL PRODOTTO ("+fmt+")",production:"PRODUZIONE E CONSEGNA",
+  prod:["Costruisci prima la versione minima completa e utilizzabile end-to-end","Controlla ogni funzione/pagina prima di dichiararla nella scheda di vendita","Prepara copertina, anteprime e descrizione coerenti con il contenuto reale"],
+  price:"PREZZO (ipotesi da validare)",
+  priceBody:"Da definire con Profit Calculator e confronto con concorrenti verificati. Nessuno sconto o scadenza va dichiarato finché non li hai decisi tu.",
+  diff:"DIFFERENZIAZIONE",
+  diffBody:"Pensato per una nicchia precisa invece che per tutti. Dichiara solo caratteristiche che hai confermato e verificato sui concorrenti reali.",
+  descFallback:name+" aiuta "+audience+" a risolvere un problema concreto, con un formato pratico e immediato."
+ }:{
+  title:"Product project",category:"Category",identity:"IDENTITY",finalName:"Final name",
+  personality:"Personality: professional, colorful, immediate. Test the payoff with your audience before launch.",
+  commercial:"COMMERCIAL DESCRIPTION",target:"TARGET",problem:"PROBLEM SOLVED",
+  structure:"PRODUCT STRUCTURE ("+fmt+")",production:"PRODUCTION AND DELIVERY",
+  prod:["Build the minimum complete, end-to-end usable version first","Check every feature/page before claiming it in the sales listing","Prepare cover, previews and description consistent with the real content"],
+  price:"PRICE (hypothesis to validate)",
+  priceBody:"Define it with the Profit Calculator and a verified competitor comparison. No discount or deadline should be claimed until you have decided them.",
+  diff:"DIFFERENTIATION",
+  diffBody:"Built for a precise niche instead of everyone. Claim only features you have confirmed and checked against real competitors.",
+  descFallback:name+" helps "+audience+" solve a concrete problem, in a practical, immediate format."
+ };
+ var lines=[
+  name+" — "+L.title+" ("+fmt+")",
+  L.category+": "+t("cat_"+cat),"",
+  "1. "+L.identity,L.finalName+": "+name,L.personality,"",
+  "2. "+L.commercial,(desc||L.descFallback),"",
+  "3. "+L.target,audience,"",
+  "4. "+L.problem,problem,"",
+  "5. "+L.structure
+ ];
+ spec.forEach(function(x){lines.push("- "+x);});
+ lines.push("","6. "+L.production);
+ L.prod.forEach(function(x){lines.push("- "+x);});
+ lines.push("","7. "+L.price,L.priceBody,"","8. "+L.diff,L.diffBody);
+ return lines.join("\n");
+}
+function pickOptions(types){return state.items.filter(function(i){return types.indexOf(i.type)>-1;}).map(function(i){return '<option value="'+i.id+'">'+esc(itemTitle(i))+' ('+t("type_"+i.type)+')</option>';}).join("");}
+function viewLab(){
+ var fmtOpts=FORMATS.map(function(f){return '<option value="'+f+'">'+t("fmt_"+f)+'</option>';}).join("");
+ return head("lab_title","lab_sub")
+ +'<div class="card"><div class="form-grid">'
+ +'<div class="field"><label class="fl">'+t("lab_pick")+'</label><select id="lab-item"><option value="">'+t("lab_manual")+'</option>'+pickOptions(["idea","opportunity","project"])+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("lab_name")+'</label><input type="text" id="lab-name" class="manual-active" placeholder="'+t("manual_name_ph")+'"><div class="meta manual-hint">'+t("manual_hint")+'</div></div>'
+ +'<div class="field"><label class="fl">'+t("category")+'</label><select id="lab-cat">'+catOptions("creator")+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("f_format")+'</label><select id="lab-fmt">'+fmtOpts+'</select></div></div>'
+ +'<button class="btn big" data-action="generate-lab">'+t("lab_generate")+'</button></div>'
+ +'<div class="card"><h4>'+t("lab_output")+'</h4>'
+ +(labDraft?'<p class="meta">'+t(labDraft.mode==="edit"?"lab_mode_edit":"lab_mode_new")+' · '+esc(t("fmt_"+labDraft.format))+'</p><div class="field"><label class="fl">'+t("f_title")+'</label><input type="text" id="lab-draft-title" value="'+esc(labDraft.title)+'"></div>'
+   +'<textarea id="lab-draft-body" style="min-height:380px">'+esc(labDraft.body)+'</textarea>'
+   +'<div class="row" style="margin-top:12px"><button class="btn gold" data-action="save-lab">💾 '+t("lab_save")+'</button>'
+   +'<button class="btn ghost" data-action="copy-el" data-el="lab-draft-body">'+t("copy")+'</button>'
+   +'<button class="btn ghost" data-action="download-el" data-el="lab-draft-body" data-name="product-lab.txt">'+t("download")+'</button></div>'
+  :'<p class="meta" style="margin:0">'+t("lab_empty")+'</p>')
+ +'</div>';
+}
+/* ---------------- launch planner ---------------- */
+function launchText(name,cat,audience,problem,opts){
+ opts=opts||{};
+ var it=state.lang==="it";
+ var price=Math.max(0,Number(opts.price)||0);
+ var promo=(opts.promoPrice!=null&&opts.promoPrice!==""&&isFinite(Number(opts.promoPrice)))?Math.max(0,Number(opts.promoPrice)):null;
+ var hasPromo=promo!=null&&price>0&&promo<price;
+ var discount=hasPromo?Math.round((1-promo/price)*100):0;
+ var promoDays=(opts.promoDays!=null&&opts.promoDays!==""&&isFinite(Number(opts.promoDays))&&Number(opts.promoDays)>0)?Math.min(60,Math.floor(Number(opts.promoDays))):null;
+ var launchDate=(opts.launchDate&&validDateStr(opts.launchDate))?opts.launchDate:todayISO();
+ var features=Array.isArray(opts.features)?opts.features:[];
+ var featLabels=features.map(function(f){return t("feat_"+f);});
+ var tags="#digitalproduct #"+t("cat_"+cat).toLowerCase().replace(/[^a-zà-ù ]/gi,"").replace(/\s+/g,"")+" #kofi #"+(it?"creatore #prodottodigitale":"creator #digitaltools");
+ function dayDate(offset){var d=new Date(launchDate+"T12:00:00");d.setDate(d.getDate()+offset);return fmtDate(d.toISOString());}
+ var calDays=promoDays?Math.min(promoDays,30):7;
+ var calIt=["Teaser: mostra il problema in 15 secondi, senza svelare il prodotto","Dietro le quinte: perché lo hai costruito","Demo rapida: il flusso principale in 30 secondi","Post educativo: 3 errori che il prodotto aiuta a evitare","Sondaggio nelle storie: quale funzione conta di più?","Confronto onesto: prima/dopo, solo con esempi reali","Apertura vendite con i prezzi che hai deciso tu","FAQ: rispondi alle obiezioni più comuni","Tutorial breve: un trucco avanzato","Primo feedback reale (solo se vero e con permesso)","Contenuto di valore gratuito collegato al prodotto","Reminder onesto, solo se hai impostato una scadenza reale","Ultima chiamata, solo se la promozione finisce davvero","Chiusura e ringraziamenti, con i prezzi aggiornati"];
+ var calEn=["Teaser: show the problem in 15 seconds, without revealing the product","Behind the scenes: why you built it","Quick demo: the main flow in 30 seconds","Educational post: 3 mistakes the product helps avoid","Story poll: which feature matters most?","Honest comparison: before/after, only with real examples","Sales open at the prices you decided","FAQ: answer the most common objections","Short tutorial: one advanced trick","First real feedback (only if genuine and with permission)","Free value content connected to the product","Honest reminder, only if you set a real deadline","Last call, only if the promotion really ends","Close and thank-yous, with updated prices"];
+ var cal=(it?calIt:calEn);
+ var calLines=[];
+ for(var i=0;i<calDays;i++)calLines.push((it?"Giorno ":"Day ")+(i+1)+" ("+dayDate(i)+") — "+cal[i%cal.length]);
+ var priceLine,promoLine,featLine;
+ if(it){
+  priceLine="Prezzo ordinario: "+fmtMoney(price);
+  promoLine=hasPromo?("Prezzo promozionale: "+fmtMoney(promo)+" (sconto calcolato: "+discount+"%)"+(promoDays?(" per "+promoDays+" giorni dalla data di lancio"):" (durata non impostata: nessuna scadenza dichiarata)")):t("launch_no_promo")+".";
+  featLine=featLabels.length?("Caratteristiche confermate: "+featLabels.join(", ")+"."):"Caratteristiche: da confermare prima della pubblicazione (nessuna caratteristica viene dichiarata in questo piano).";
+ }else{
+  priceLine="Regular price: "+fmtMoney(price);
+  promoLine=hasPromo?("Promotional price: "+fmtMoney(promo)+" (calculated discount: "+discount+"%)"+(promoDays?(" for "+promoDays+" days from the launch date"):" (no length set: no deadline claimed)")):t("launch_no_promo")+".";
+  featLine=featLabels.length?("Confirmed features: "+featLabels.join(", ")+"."):"Features: to confirm before publishing (no feature is claimed in this plan).";
+ }
+ var buyPrice=hasPromo?promo:price;
+ if(it)return name+" — Piano di lancio\n\n"+t("launch_date")+": "+fmtDate(launchDate)+"\nPREZZI (decisi da te)\n"+priceLine+"\n"+promoLine+"\n"+featLine+"\n\n"
+ +"DESCRIZIONE KO-FI\n"+name+" è pensato per "+audience+" che vogliono affrontare questo problema: "+problem+".\n"+featLine+"\nPrezzo: "+fmtMoney(buyPrice)+(hasPromo?(" (promozione "+discount+"%"+(promoDays?(", "+promoDays+" giorni"):"")+")"):"")+".\n\n"
+ +"STRATEGIA PROMOZIONALE\n- Pre-lancio: problema, demo e sondaggi per creare attesa\n- Lancio ("+fmtDate(launchDate)+"): apertura vendite con i prezzi impostati da te\n- Spinta: FAQ, tutorial, prove reali, reminder solo con scadenze reali\n- Chiusura: aggiorna i prezzi dichiarati, mai finte scarsità\n\n"
+ +"POST SOCIAL (pronto da copiare)\nHo costruito "+name+" per "+audience+" che affrontano: "+problem+".\n"+featLine+"\nPrezzo "+fmtMoney(buyPrice)+" su Ko-fi. Link in bio 👇\n"+tags+"\n\n"
+ +"SCRIPT SHORTS (30 secondi)\n0–3s Hook: «Se sei "+audience+", guarda questo.»\n3–12s Problema: mostra la situazione frustrante.\n12–24s Demo: apri "+name+" e mostra il risultato.\n24–30s CTA: «Link in bio.»\n\n"
+ +"HOOK ALTERNATIVI\n- «Smetti di farlo a mano.»\n- «Un sistema semplice, senza promesse esagerate.»\n- «L'ho costruito perché non esisteva.»\n\nHASHTAG\n"+tags+"\n\n"
+ +"CALENDARIO EDITORIALE ("+calDays+" "+(calDays===1?"giorno":"giorni")+", dal "+fmtDate(launchDate)+")\n"+calLines.join("\n")+"\n\n"
+ +"PIANO ACQUISIZIONE CLIENTI\n1. Contenuti brevi organici (Shorts/TikTok/Reels) sul problema specifico\n2. Community di nicchia: aiuta prima, presenta il prodotto solo dove consentito\n3. Demo o video dimostrativo coerente con le caratteristiche confermate\n4. Collaborazioni con micro-creator della nicchia\n5. Raccolta email volontaria per i lanci successivi\n\n"
+ +"METRICHE DA MONITORARE\nVisite pagina Ko-fi · tasso di conversione visita→acquisto · vendite/giorno · fonte del traffico · rimborsi e motivi · feedback qualitativi. Obiettivi = ipotesi da confrontare con i dati reali, mai promesse.";
+ return name+" — Launch plan\n\n"+t("launch_date")+": "+fmtDate(launchDate)+"\nPRICES (decided by you)\n"+priceLine+"\n"+promoLine+"\n"+featLine+"\n\n"
+ +"KO-FI DESCRIPTION\n"+name+" is built for "+audience+" who want to tackle this problem: "+problem+".\n"+featLine+"\nPrice: "+fmtMoney(buyPrice)+(hasPromo?(" (promotion "+discount+"%"+(promoDays?(", "+promoDays+" days"):"")+")"):"")+".\n\n"
+ +"PROMOTIONAL STRATEGY\n- Pre-launch: problem, demo and polls to build anticipation\n- Launch ("+fmtDate(launchDate)+"): sales open at the prices you set\n- Push: FAQ, tutorials, real proof, reminders only with real deadlines\n- Close: update the declared prices, never fake scarcity\n\n"
+ +"SOCIAL POST (ready to copy)\nI built "+name+" for "+audience+" facing: "+problem+".\n"+featLine+"\nPrice "+fmtMoney(buyPrice)+" on Ko-fi. Link in bio 👇\n"+tags+"\n\n"
+ +"SHORTS SCRIPT (30 seconds)\n0–3s Hook: “If you are "+audience+", watch this.”\n3–12s Problem: show the frustrating situation.\n12–24s Demo: open "+name+" and show the result.\n24–30s CTA: “Link in bio.”\n\n"
+ +"ALTERNATIVE HOOKS\n- “Stop doing it by hand.”\n- “A simple system, no exaggerated promises.”\n- “I built it because it did not exist.”\n\nHASHTAGS\n"+tags+"\n\n"
+ +"EDITORIAL CALENDAR ("+calDays+" "+(calDays===1?"day":"days")+", from "+fmtDate(launchDate)+")\n"+calLines.join("\n")+"\n\n"
+ +"CUSTOMER ACQUISITION PLAN\n1. Short organic content (Shorts/TikTok/Reels) about the specific problem\n2. Niche communities: help first, present the product only where allowed\n3. Demo or demo video consistent with the confirmed features\n4. Collaborations with niche micro-creators\n5. Voluntary email list for future launches\n\n"
+ +"METRICS TO TRACK\nKo-fi page visits · visit→purchase conversion rate · sales/day · traffic source · refunds and reasons · qualitative feedback. Targets are hypotheses to compare with real data, never promises.";
+}
+function viewLaunch(){
+ return head("launch_title","launch_sub")
+ +'<div class="card"><div class="form-grid">'
+ +'<div class="field"><label class="fl">'+t("launch_pick")+'</label><select id="launch-item"><option value="">'+t("lab_manual")+'</option>'+state.items.filter(function(i){return i.type==="project"||i.type==="idea"||i.type==="opportunity"||i.status==="ready"||i.status==="published";}).map(function(i){return '<option value="'+i.id+'">'+esc(itemTitle(i))+' ('+t("type_"+i.type)+' · '+t("st_"+i.status)+')</option>';}).join("")+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("lab_name")+'</label><input type="text" id="launch-name" class="manual-active" placeholder="'+t("manual_name_ph")+'"><div class="meta manual-hint">'+t("manual_hint")+'</div></div>'
+ +'<div class="field"><label class="fl">'+t("launch_price")+'</label><input type="number" min="0" step="0.5" id="launch-price" value="29"></div>'
+ +'<div class="field"><label class="fl">'+t("launch_promo_price")+'</label><input type="number" min="0" step="0.5" id="launch-promo" value="" placeholder="—"></div>'
+ +'<div class="field"><label class="fl">'+t("launch_date")+'</label><input type="date" id="launch-date" value="'+todayISO()+'"></div>'
+ +'<div class="field"><label class="fl">'+t("launch_promo_days")+'</label><input type="number" min="1" max="60" step="1" id="launch-days" value="" placeholder="—"></div></div>'
+ +'<div class="field"><label class="fl">'+t("launch_features")+'</label><div class="row">'
+ +["offline","nosignup","nosub","local","updates"].map(function(f){return '<label class="check" style="margin:0;padding:7px 11px"><input type="checkbox" data-launch-feat="'+f+'"><span>'+t("feat_"+f)+'</span></label>';}).join("")
+ +'</div></div>'
+ +'<button class="btn big" data-action="generate-launch">'+t("launch_generate")+'</button></div>'
+ +'<div class="card"><h4>'+t("launch_output")+'</h4>'
+ +(launchDraft?'<div class="field"><label class="fl">'+t("f_title")+'</label><input type="text" id="launch-draft-title" value="'+esc(launchDraft.title)+'"></div>'
+   +'<textarea id="launch-draft-body" style="min-height:420px">'+esc(launchDraft.body)+'</textarea>'
+   +'<div class="row" style="margin-top:12px"><button class="btn gold" data-action="save-launch">💾 '+t("launch_save")+'</button>'
+   +'<button class="btn ghost" data-action="copy-el" data-el="launch-draft-body">'+t("copy")+'</button>'
+   +'<button class="btn ghost" data-action="download-el" data-el="launch-draft-body" data-name="launch-plan.txt">'+t("download")+'</button>'
+   +(launchDraft.itemId?'<button class="btn teal" data-action="move" data-id="'+launchDraft.itemId+'" data-to="ready">✓ '+t("mark_ready")+'</button>'
+     +'<button class="btn" data-action="move" data-id="'+launchDraft.itemId+'" data-to="published">🚀 '+t("mark_published")+'</button>':"")
+   +'</div>'
+  :'<p class="meta" style="margin:0">'+t("launch_empty")+'</p>')
+ +'</div>';
+}
+/* ---------------- archive ---------------- */
+function viewArchive(){
+ var f=archiveFilter;
+ var chips=["all"].concat(TYPES).concat(["discarded"]).map(function(s){
+  var n=s==="all"?state.items.length:(s==="discarded"?state.items.filter(function(i){return i.status==="discarded";}).length:state.items.filter(function(i){return i.type===s;}).length);
+  return '<button class="chip'+(f.section===s?" on":"")+'" data-action="archive-section" data-s="'+s+'">'+t("sec_"+s)+' ('+n+')</button>';}).join("");
+ var sts=STATUSES;
+ var list=state.items.filter(function(i){
+  if(f.section==="discarded"&&i.status!=="discarded")return false;
+  if(f.section!=="all"&&f.section!=="discarded"&&i.type!==f.section)return false;
+  if(f.cat!=="all"&&i.category!==f.cat)return false;
+  if(f.status!=="all"&&i.status!==f.status)return false;
+  if(f.q){var hay=(itemTitle(i)+" "+itemDesc(i)+" "+JSON.stringify(i.fields||{})).toLowerCase();if(hay.indexOf(f.q.toLowerCase())<0)return false;}
+  return true;}).sort(function(a,b){return b.updated-a.updated;});
+ return head("archive_title","archive_sub")
+ +'<div class="card"><div class="chips" style="margin-bottom:14px">'+chips+'</div>'
+ +'<div class="form-grid"><div class="field"><label class="fl">'+t("search")+'</label><input type="search" id="arc-q" value="'+esc(f.q)+'" placeholder="'+t("search")+'"></div>'
+ +'<div class="field"><label class="fl">'+t("filter_category")+'</label><select id="arc-cat">'+catOptions(f.cat,true)+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("filter_status")+'</label><select id="arc-status"><option value="all"'+(f.status==="all"?" selected":"")+'>'+t("all")+'</option>'
+ +sts.map(function(s){return '<option value="'+s+'"'+(f.status===s?" selected":"")+'>'+t("st_"+s)+'</option>';}).join("")+'</select></div></div>'
+ +'<div class="row"><button class="btn teal sm" data-action="export-json">⬇ '+t("export_json")+'</button>'
+ +'<label class="btn ghost sm" style="cursor:pointer">⬆ '+t("import_json")+'<input type="file" id="import-file" accept=".json,application/json" style="display:none"></label>'
+ +'<button class="btn ghost sm" data-action="export-txt">⬇ '+t("export_txt")+'</button></div></div>'
+ +(list.length?'<div class="grid cols2">'+list.map(function(i){
+   var extra="";
+   if(i.status!=="discarded")extra+='<button class="btn ghost sm" data-action="move" data-id="'+i.id+'" data-to="discarded">'+t("discard")+'</button>';
+   else extra+='<button class="btn ghost sm" data-action="move" data-id="'+i.id+'" data-to="restore">'+t("restore_item")+'</button>';
+   if(i.status==="working"||i.status==="idea")extra+='<button class="btn teal sm" data-action="move" data-id="'+i.id+'" data-to="ready">✓ '+t("mark_ready")+'</button>';
+   if(i.status==="ready")extra+='<button class="btn sm" data-action="move" data-id="'+i.id+'" data-to="published">🚀 '+t("mark_published")+'</button>';
+   return itemCard(i,extra);}).join("")+'</div>':'<div class="card empty">'+t("empty")+'</div>');
+}
+/* ---------------- report ---------------- */
+function reportText(){
+ var c=counts(),it=state.lang==="it";
+ var best=state.items.filter(function(i){return i.score!=null;}).sort(function(a,b){return b.score-a.score;}).slice(0,10);
+ var projects=state.items.filter(function(i){return i.type==="project"||i.status==="ready"||i.status==="published";});
+ var lines=[];
+ lines.push("DIGITAL PRODUCT RADAR — "+t("report_title").toUpperCase());
+ lines.push("DIGITAL CREATOR LAB · DISCOVER. CREATE. SELL. · "+fmtDate(todayISO()));lines.push("");
+ lines.push(t("k_opp")+": "+c.opp+" · "+t("k_ideas")+": "+c.ideas+" · "+t("k_best")+": "+c.best);
+ lines.push(t("k_design")+": "+c.design+" · "+t("k_ready")+": "+c.ready+" · "+t("k_published")+": "+c.published);lines.push("");
+ lines.push("★ "+t("best_opp"));
+ if(best.length)best.forEach(function(i){lines.push("- "+itemTitle(i)+" — "+i.score+"/100 ("+scoreClass(i.score)+", "+t("cat_"+i.category)+")");});
+ else lines.push("- "+t("no_best"));
+ lines.push("");lines.push("⚗ "+t("sec_project")+" / "+t("sec_ready")+" / "+t("sec_published"));
+ if(projects.length)projects.forEach(function(i){lines.push("- "+itemTitle(i)+" ("+t("type_"+i.type)+", "+t("st_"+i.status)+", "+t("cat_"+i.category)+")");});
+ else lines.push("- "+t("empty"));
+ lines.push("");lines.push("€ "+t("econ"));
+ if(state.calc)lines.push(t("econ_profit")+": "+fmtMoney(state.calc.profit)+" ("+fmtNum(state.calc.sales)+" × "+fmtMoney(state.calc.price)+") — "+t("forecast"));
+ else lines.push(t("econ_none"));
+ lines.push("");lines.push("→ "+t("next_actions"));
+ lines.push("1. "+t("wk1"));lines.push("2. "+t("wk5"));
+ lines.push("3. "+(it?"Esporta il backup JSON dall'Archivio.":"Export the JSON backup from the Archive."));
+ lines.push("");lines.push(t("weekly_note"));
+ return lines.join("\n");
+}
+function viewReport(){
+ return head("report_title","report_sub")
+ +'<div class="card"><div class="row no-print" style="margin-bottom:14px">'
+ +'<button class="btn gold" data-action="download-report">⬇ '+t("report_download")+'</button>'
+ +'<button class="btn ghost" data-action="copy-report">'+t("report_copy")+'</button></div>'
+ +'<pre class="out">'+esc(reportText())+'</pre></div>';
+}
+var VIEWS={dashboard:viewDashboard,market:viewMarket,trends:viewTrends,competitors:viewCompetitors,ideas:viewIdeas,score:viewScore,profit:viewProfit,lab:viewLab,launch:viewLaunch,archive:viewArchive,report:viewReport};
+/* ---------------- modal form (generic CRUD) ---------------- */
+function openModal(html){var r=document.getElementById("modal-root");r.innerHTML='<div class="modal">'+html+'</div>';r.className="show";}
+function closeModal(){var r=document.getElementById("modal-root");r.className="";r.innerHTML="";editingId=null;}
+function selectFor(kind,val){
+ var opts={evidence:["unverified","verified","estimate","hypothesis","forecast"],rel:["high","medium","low"],trend:["emerging","growing","consolidated","declining"]}[kind]||[];
+ var label=function(o){return kind==="rel"?t("rel_"+o):kind==="trend"?t("trend_"+o):t(o);};
+ return '<select data-field-sel>'+opts.map(function(o){return '<option value="'+o+'"'+(val===o?" selected":"")+'>'+label(o)+'</option>';}).join("")+'</select>';
+}
+function openForm(type,item,prefill){
+ editingId=item?item.id:null;
+ var f=(item&&item.fields)||prefill||{};
+ var title=item?itemTitle(item):"";
+ var fields=(FIELDS[type]||[]).map(function(fd){
+  var k=fd[0],kind=fd[1],val=f[k]||(k==="description"&&f.descriptionKey?t(f.descriptionKey):"");
+  var input;
+  if(kind==="textarea")input='<textarea data-field="'+k+'">'+esc(val)+'</textarea>';
+  else if(kind.indexOf("select:")===0)input=selectFor(kind.split(":")[1],val).replace("data-field-sel",'data-field="'+k+'"');
+  else input='<input type="'+kind+'" data-field="'+k+'" value="'+esc(val)+'">';
+  return '<div class="field"><label class="fl">'+t("f_"+k)+'</label>'+input+'</div>';}).join("");
+ var sts=STATUSES;var defStatus=item?item.status:(type==="project"?"working":"idea");
+ openModal('<h3>'+(item?t("edit"):t("new_"+(type==="opportunity"?"opp":type==="trend"?"trend":type==="competitor"?"comp":"opp"))||t("save"))+' · '+t("type_"+type)+'</h3>'
+ +'<form id="item-form" data-type="'+type+'">'
+ +'<div class="field"><label class="fl">'+t("f_title")+' *</label><input type="text" id="form-title" value="'+esc(title)+'" required></div>'
+ +'<div class="form-grid"><div class="field"><label class="fl">'+t("category")+'</label><select id="form-cat">'+catOptions(item?item.category:(prefill&&prefill._cat)||"creator")+'</select></div>'
+ +'<div class="field"><label class="fl">'+t("status")+'</label><select id="form-status">'+sts.map(function(s){return '<option value="'+s+'"'+(defStatus===s?" selected":"")+'>'+t("st_"+s)+'</option>';}).join("")+'</select></div></div>'
+ +fields
+ +'<div class="row end" style="margin-top:8px"><button type="button" class="btn ghost" data-action="close-modal">'+t("cancel")+'</button>'
+ +'<button type="submit" class="btn gold">💾 '+t("save")+'</button></div></form>');
+ document.getElementById("item-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var titleV=document.getElementById("form-title").value.trim();
+  if(!titleV){toast(t("required"),true);return;}
+  var fieldsOut={};
+  document.querySelectorAll("#item-form [data-field]").forEach(function(el){fieldsOut[el.getAttribute("data-field")]=el.value.trim();});
+  ["url","site"].forEach(function(uk){if(fieldsOut[uk]){var su=safeUrl(fieldsOut[uk]);if(!su)fieldsOut._badUrl=true;else fieldsOut[uk]=su;}});
+  if(fieldsOut._badUrl){toast(t("invalid_url"),true);return;}
+  if((fieldsOut.date&&!validDateStr(fieldsOut.date))||(fieldsOut.verified_date&&!validDateStr(fieldsOut.verified_date))){toast(t("invalid_date"),true);return;}
+  var now=Date.now(),previousForm=snapshotState();
+  if(editingId){var it2=byId(editingId);it2.title=titleV;delete it2.titleKey;it2.category=document.getElementById("form-cat").value;it2.status=document.getElementById("form-status").value;it2.fields=Object.assign({},it2.fields||{},fieldsOut);delete it2.fields.descriptionKey;it2.demo=false;it2.updated=now;logAct("act_updated",titleV);}
+  else{state.items.unshift({id:uid(),type:type,title:titleV,category:document.getElementById("form-cat").value,status:document.getElementById("form-status").value,score:null,demo:false,created:now,updated:now,fields:fieldsOut});logAct("act_created",titleV);}
+  if(!commitOrRollback(previousForm))return;
+  closeModal();render();toast(t("saved"));
+ });
+}
+function openConfirm(msg,cb){confirmCb=cb;
+ openModal('<h3>'+esc(msg)+'</h3><div class="row end"><button class="btn ghost" data-action="close-modal">'+t("cancel")+'</button><button class="btn danger" data-action="confirm-yes">'+t("yes")+'</button></div>');}
+function openTutorial(){
+ openModal('<h3>◎ '+t("tut_title")+'</h3>'
+ +[1,2,3,4,5].map(function(n){return '<p style="line-height:1.6;color:var(--muted)">'+t("tut_"+n)+'</p>';}).join("")
+ +'<div class="row end"><button class="btn big" data-action="close-modal">'+t("tut_start")+' →</button></div>');
+ state.tutorialSeen=true;if(!persist()){/* session only; error toast shown by persist */}
+}
+/* ---------------- downloads / clipboard ---------------- */
+function download(name,content,mime){
+ var blob=new Blob([content],{type:mime||"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function copyText(txt){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t("copied"));},function(){fallbackCopy(txt);});}
+ else fallbackCopy(txt);
+}
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"));}catch(e){toast(txt.slice(0,80),true);}ta.remove();}
+/* ---------------- view bindings ---------------- */
+function bindView(){
+ document.querySelectorAll("[data-check]").forEach(function(cb){cb.addEventListener("change",function(){
+  var previousCheck=snapshotState();
+  state.checklist.done[+cb.getAttribute("data-check")]=cb.checked;
+  if(!commitOrRollback(previousCheck)){render();return;}
+  render();});});
+ document.querySelectorAll("[data-compare]").forEach(function(cb){cb.addEventListener("change",function(){
+  var id=cb.getAttribute("data-compare");
+  if(cb.checked){if(compareIds.length>=3)compareIds.shift();compareIds.push(id);}
+  else compareIds=compareIds.filter(function(x){return x!==id;});
+  render();});});
+ var ss=document.getElementById("source-search");
+ if(ss)ss.addEventListener("input",function(){
+  state.sourcePrefs.search=ss.value;if(!persist()){/* keep typing in session; error toast shown */}
+  var pos=ss.selectionStart;render();
+  var n=document.getElementById("source-search");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}});
+ document.querySelectorAll("[data-source-check]").forEach(function(cb){cb.addEventListener("change",function(){
+  var sid=cb.getAttribute("data-source-check");
+  var sel=state.sourcePrefs.selected||[];
+  if(cb.checked){if(sel.indexOf(sid)===-1)sel.push(sid);state.sourcePrefs.scanSource=sid;
+   var sc=document.getElementById("scan-src");if(sc)sc.value=sid;
+   var ds=document.getElementById("disc-source");if(ds)ds.value=sid;}
+  else sel=sel.filter(function(x){return x!==sid;});
+  state.sourcePrefs.selected=sel;if(!persist()){/* keep selection in session; error toast shown */}
+  var cnt=document.getElementById("source-count");
+  if(cnt)cnt.innerHTML="<b>"+t("selected_sources")+": "+sel.length+" / "+allSources().length+"</b>";
+ });});
+ var scanCat=document.getElementById("scan-cat");
+ if(scanCat)scanCat.addEventListener("change",function(){state.sourcePrefs.scanCat=scanCat.value;if(!persist()){/* session only */}
+  var dc=document.getElementById("disc-cat");if(dc)dc.value=scanCat.value;});
+ var scanSrc=document.getElementById("scan-src");
+ if(scanSrc)scanSrc.addEventListener("change",function(){state.sourcePrefs.scanSource=scanSrc.value;if(!persist()){/* session only */}
+  var ds2=document.getElementById("disc-source");if(ds2)ds2.value=scanSrc.value;});
+ var discSrc=document.getElementById("disc-source");
+ if(discSrc)discSrc.addEventListener("change",function(){state.sourcePrefs.scanSource=discSrc.value;if(!persist()){/* session only */}
+  var sc2=document.getElementById("scan-src");if(sc2)sc2.value=discSrc.value;});
+ var mf=document.getElementById("market-filter");
+ if(mf)mf.addEventListener("change",function(){marketFilter=mf.value;render();});
+ ["arc-q","arc-cat","arc-status"].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+  el.addEventListener(id==="arc-q"?"input":"change",function(){
+   archiveFilter.q=document.getElementById("arc-q").value;
+   archiveFilter.cat=document.getElementById("arc-cat").value;
+   archiveFilter.status=document.getElementById("arc-status").value;
+   var pos=el.selectionStart;render();
+   var n=document.getElementById(id);if(n&&id==="arc-q"){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}});});
+ var imp=document.getElementById("import-file");
+ if(imp)imp.addEventListener("change",function(){
+  var file=imp.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+   var next=null;
+   try{
+    var p=JSON.parse(reader.result);
+    next=validateBackup(p); /* atomic: validate everything before touching current data */
+   }catch(e){
+    var code=e&&e.message;
+    toast(code==="version"?t("import_invalid_version"):code==="url"?t("import_invalid_url"):code==="number"?t("import_invalid_number"):code==="item"?t("import_invalid_item"):t("invalid_backup"),true);
+    imp.value="";return;
+   }
+   openConfirm(t("confirm_restore")+" ("+t("import_confirm_count")+": "+next.items.length+")",function(){
+    var previous=state;
+    next.entered=true;
+    state=next;
+    if(!persist()){state=previous;render();return;}
+    genIdeas=[];compareIds=[];labDraft=null;launchDraft=null;scoreSelectedId="";
+    var importedState=snapshotState();
+    logAct("act_restore","");
+    if(!persist(true))state=importedState;
+    render();toast(t("restore_done"));
+   });
+   imp.value="";
+  };
+  reader.onerror=function(){toast(t("invalid_backup"),true);};
+  reader.readAsText(file);});
+ document.querySelectorAll("[data-score]").forEach(function(sl){sl.addEventListener("input",updateScoreUI);});
+ if(document.getElementById("score-total"))updateScoreUI();
+ document.querySelectorAll("[data-profit]").forEach(function(inp){inp.addEventListener("input",renderProfit);});
+ if(document.getElementById("profit-results"))renderProfit();
+ function bindManualName(selId,inputId,onPick){
+  var sel=document.getElementById(selId),inp=document.getElementById(inputId);
+  if(!sel||!inp)return;
+  sel.addEventListener("change",function(){
+   var it=byId(sel.value);
+   if(it){inp.value=itemTitle(it);inp.classList.remove("manual-active");if(onPick)onPick(it);}
+   else{inp.classList.add("manual-active");inp.focus();inp.select();}
+  });
+  inp.addEventListener("input",function(){
+   if(sel.value!=="")sel.value="";
+   if(selId==="score-item")scoreSelectedId="";
+   inp.classList.add("manual-active");
+  });
+ }
+ bindManualName("score-item","score-name",function(it){
+  scoreSelectedId=it.id;
+  var d=it.scoreDetail;
+  document.querySelectorAll("[data-score]").forEach(function(sl,i){sl.value=d?d.values[i]:50;});
+  document.querySelectorAll("[data-reason]").forEach(function(r,i){r.value=d?d.reasons[i]:"";});
+  var ev=document.getElementById("score-evidence");if(ev)ev.value=d?d.evidence:"";
+  var rl=document.getElementById("score-rel");if(rl)rl.value=d?d.reliability:"medium";
+  updateScoreUI();
+ });
+ bindManualName("lab-item","lab-name",function(it){document.getElementById("lab-cat").value=it.category;});
+ bindManualName("launch-item","launch-name",null);
+}
+function scoreVals(){var vals=[];document.querySelectorAll("[data-score]").forEach(function(sl){vals[+sl.getAttribute("data-score")]=+sl.value;});return vals;}
+function updateScoreUI(){
+ var vals=scoreVals(),total=computeScore(vals);
+ vals.forEach(function(v,i){var el=document.getElementById("sv-"+i);if(el)el.textContent=v;});
+ var tot=document.getElementById("score-total");if(tot)tot.textContent=total;
+ var cls=document.getElementById("score-cls");if(cls)cls.textContent=scoreClass(total);
+ var br=document.getElementById("score-break");
+ if(br)br.innerHTML=SCORE_DEFS.map(function(d,i){return t("sc_"+d[0])+": <b>"+Math.round((vals[i]||0)/100*d[1]*10)/10+" / "+d[1]+"</b>";}).join(" · ");
+}
+/* ---------------- global actions ---------------- */
+document.addEventListener("click",function(e){
+ var btn=e.target.closest("[data-action]");if(!btn)return;
+ var a=btn.getAttribute("data-action"),id=btn.getAttribute("data-id");
+ if(a==="lang"){state.lang=btn.getAttribute("data-lang");if(!persist()){/* keep language in session; error toast shown */}render();}
+ else if(a==="enter"){state.entered=true;if(!persist()){/* keep session; error toast shown */}render();if(!state.tutorialSeen)openTutorial();window.scrollTo(0,0);}
+ else if(a==="nav"){view=btn.getAttribute("data-view");render();window.scrollTo(0,0);}
+ else if(a==="report"){view="report";render();window.scrollTo(0,0);}
+ else if(a==="tutorial"){openTutorial();}
+ else if(a==="close-modal"){closeModal();}
+ else if(a==="confirm-yes"){var cb=confirmCb;confirmCb=null;closeModal();if(cb)cb();}
+ else if(a==="new"){openForm(btn.getAttribute("data-type"),null);}
+ else if(a==="edit"){var it=byId(id);if(it)openForm(it.type,it);}
+ else if(a==="duplicate"){var s=byId(id);if(s){var previousDup=snapshotState();var cp=JSON.parse(JSON.stringify(s));cp.id=uid();cp.title=itemTitle(s)+" (2)";delete cp.titleKey;cp.demo=false;cp.created=cp.updated=Date.now();state.items.unshift(cp);logAct("act_created",cp.title);if(!commitOrRollback(previousDup)){render();return;}render();toast(t("duplicated"));}}
+ else if(a==="delete"){var d=byId(id);openConfirm(t("confirm_delete"),function(){var previousDel=snapshotState(),previousCompare=compareIds.slice();state.items=state.items.filter(function(x){return x.id!==id;});compareIds=compareIds.filter(function(x){return x!==id;});logAct("act_deleted",d?itemTitle(d):"");if(!commitOrRollback(previousDel)){compareIds=previousCompare;render();return;}render();toast(t("deleted"));});}
+ else if(a==="move"){var m=byId(id);if(m){var previousMove=snapshotState();var to=btn.getAttribute("data-to");
+   if(to==="discarded"){if(m.status!=="discarded")m.prevStatus=m.status;m.status="discarded";}
+   else if(to==="restore"){m.status=(m.prevStatus&&m.prevStatus!=="discarded")?m.prevStatus:(m.type==="project"?"working":"idea");m.prevStatus=null;}
+   else if(STATUSES.indexOf(to)>-1){m.status=to;if(to!=="discarded")m.prevStatus=null;}
+   m.updated=Date.now();logAct("act_updated",itemTitle(m));if(!commitOrRollback(previousMove)){render();return;}render();
+   toast(to==="ready"?t("moved_ready"):to==="published"?t("moved_published"):to==="discarded"?t("discarded_ok"):to==="restore"?t("restored_ok"):t("saved"));}}
+ else if(a==="goto-score"){scoreSelectedId=id;view="score";render();var sel=document.getElementById("score-item");if(sel){sel.value=id;sel.dispatchEvent(new Event("change"));}window.scrollTo(0,0);}
+ else if(a==="scan-open"){var src=sourceById(document.getElementById("scan-src").value);if(src){state.sourcePrefs.scanSource=src.id;if(!persist()){/* preference only; still open the single source the user clicked */}window.open(src.url,"_blank","noopener");}}
+ else if(a==="scan-create"){var cat=document.getElementById("scan-cat").value;var src2=sourceById(document.getElementById("scan-src").value);
+   state.sourcePrefs.scanCat=cat;if(src2)state.sourcePrefs.scanSource=src2.id;if(!persist()){/* preference only; error toast shown */}
+   openForm("opportunity",null,{_cat:cat,source:src2?src2.name:"",url:src2?src2.url:"",date:todayISO(),evidence:"hypothesis",reliability:"low"});}
+ else if(a==="sources-select-all"){var previousSelAll=snapshotState();var visIds=visibleSources().map(function(x){return x.id;});
+   visIds.forEach(function(sid){if(state.sourcePrefs.selected.indexOf(sid)===-1)state.sourcePrefs.selected.push(sid);});
+   if(!commitOrRollback(previousSelAll)){render();return;}render();}
+ else if(a==="sources-deselect-all"){var previousDesel=snapshotState();var visSet={};visibleSources().forEach(function(x){visSet[x.id]=true;});
+   state.sourcePrefs.selected=state.sourcePrefs.selected.filter(function(sid){return !visSet[sid];});
+   if(!commitOrRollback(previousDesel)){render();return;}render();}
+ else if(a==="sources-open-selected"){
+   var chosen=(state.sourcePrefs.selected||[]).map(sourceById).filter(Boolean);
+   if(!chosen.length){toast(t("no_source_selected"),true);}
+   else{
+    var linksHtml=chosen.map(function(x){
+     return '<p style="margin:10px 0"><a class="btn teal sm" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+' ↗</a> <span class="meta">'+esc(sourceDomain(x.url))+'</span></p>';
+    }).join("");
+    openModal('<h3>🧭 '+t("selected_links_title")+' ('+chosen.length+')</h3>'
+     +'<p class="meta">'+t("selected_links_sub")+'</p>'+linksHtml
+     +'<div class="row end" style="margin-top:14px"><button class="btn ghost" data-action="close-modal">'+t("close")+'</button></div>');
+   }}
+ else if(a==="source-add"){if(!btn.disabled){
+   var cName=document.getElementById("custom-source-name").value.trim();
+   var cUrlRaw=document.getElementById("custom-source-url").value.trim();
+   var cUrl=safeUrl(cUrlRaw);
+   var cGroup=document.getElementById("custom-source-group").value;
+   if(!cName){toast(t("required"),true);return;}
+   if(!cUrl){toast(t("invalid_url"),true);return;}
+   if(cGroup==="custom"){
+    var gName=document.getElementById("custom-group-name").value.trim();
+    if(!gName){toast(t("required"),true);return;}
+    cGroup="custom:"+gName.slice(0,60);
+   }
+   var dup=allSources().some(function(x){return x.name.toLowerCase()===cName.toLowerCase()&&x.url.toLowerCase()===cUrl.toLowerCase();});
+   if(dup){toast(t("source_duplicate"),true);return;}
+   btn.disabled=true;
+   var previousSrcAdd=snapshotState();
+   var newSrc={id:"custom-"+uid(),name:cName.slice(0,80),url:cUrl,group:cGroup,custom:true};
+   state.sourcePrefs.custom.push(newSrc);
+   state.sourcePrefs.selected.push(newSrc.id);
+   state.sourcePrefs.scanSource=newSrc.id;
+   if(!commitOrRollback(previousSrcAdd)){btn.disabled=false;return;}
+   render();toast(t("source_added"));
+  }}
+ else if(a==="source-delete"){var delId=id;
+   openConfirm(t("confirm_delete_source"),function(){
+    var previousSrcDel=snapshotState();
+    state.sourcePrefs.custom=state.sourcePrefs.custom.filter(function(x){return x.id!==delId;});
+    state.sourcePrefs.selected=state.sourcePrefs.selected.filter(function(x){return x!==delId;});
+    if(state.sourcePrefs.scanSource===delId)state.sourcePrefs.scanSource="producthunt";
+    if(!commitOrRollback(previousSrcDel)){render();return;}
+    render();toast(t("source_deleted"));
+   });}
+ else if(a==="discovery-save"){if(!btn.disabled){
+   var dName=document.getElementById("disc-name").value.trim();
+   var dSrc=sourceById(document.getElementById("disc-source").value);
+   var dCat=document.getElementById("disc-cat").value;
+   var dPrice=document.getElementById("disc-price").value.trim();
+   var dUrlRaw=document.getElementById("disc-url").value.trim();
+   var dUrl=dUrlRaw?safeUrl(dUrlRaw):"";
+   var dDate=document.getElementById("disc-date").value||todayISO();
+   var dDesc=document.getElementById("disc-description").value.trim();
+   var dObs=document.getElementById("disc-observations").value.trim();
+   if(!dName){toast(t("required"),true);return;}
+   if(dUrlRaw&&!dUrl){toast(t("invalid_url"),true);return;}
+   if(!validDateStr(dDate)){toast(t("invalid_date"),true);return;}
+   var fp=[dName,dSrc?dSrc.id:"",dCat,dPrice,dUrl,dDate].join("|");
+   if(lastDiscoverySave.key===fp&&Date.now()-lastDiscoverySave.at<4000){toast(t("disc_already"));return;}
+   btn.disabled=true;btn.textContent=t("saving");
+   var previousDisc=snapshotState(),previousDiscSave=lastDiscoverySave;
+   lastDiscoverySave={key:fp,at:Date.now()};
+   var nowD=Date.now();
+   state.items.unshift({id:uid(),type:"opportunity",title:dName,category:CATS.indexOf(dCat)>-1?dCat:"creator",
+    status:"idea",prevStatus:null,score:null,demo:false,created:nowD,updated:nowD,
+    fields:{description:dDesc,source:dSrc?dSrc.name:"",sourceId:dSrc?dSrc.id:"",price:dPrice,url:dUrl,date:dDate,
+     observations:dObs,notes:dObs,evidence:"unverified",reliability:"low"}});
+   state.sourcePrefs.scanCat=dCat;if(dSrc)state.sourcePrefs.scanSource=dSrc.id;
+   logAct("act_created",dName);
+   if(!commitOrRollback(previousDisc)){lastDiscoverySave=previousDiscSave;btn.disabled=false;btn.textContent=t("disc_save");return;}
+   render();toast(t("disc_saved"));
+  }}
+ else if(a==="research-done"){var previousResearch=snapshotState();state.checklist.last=todayISO();state.checklist.done=[true,true,true,true,true];logAct("act_research","");if(!commitOrRollback(previousResearch)){render();return;}render();toast(t("research_done"));}
+ else if(a==="generate-ideas"){
+   genIdeas=generateIdeas(document.getElementById("gen-cat").value,document.getElementById("gen-aud").value.trim(),document.getElementById("gen-prob").value.trim(),document.getElementById("gen-fmt").value,document.getElementById("gen-band").value);
+   render();}
+ else if(a==="save-gen"){var g=genIdeas[+btn.getAttribute("data-i")];
+   if(g&&!g.savedId&&!btn.disabled){btn.disabled=true;
+    var previousGen=snapshotState();
+    var createdI={id:uid(),type:"idea",title:g.title,category:g.category,status:"idea",prevStatus:null,score:null,demo:false,created:Date.now(),updated:Date.now(),fields:Object.assign({},g.fields)};
+    state.items.unshift(createdI);g.savedId=createdI.id;
+    logAct("act_created",g.title);
+    if(!commitOrRollback(previousGen)){g.savedId=null;btn.disabled=false;return;}
+    render();toast(t("idea_saved"));
+   }else if(g&&g.savedId)toast(t("idea_already_saved"));}
+ else if(a==="save-score"){if(!btn.disabled){
+   btn.disabled=true;btn.textContent=t("saving");
+   var previousScore=snapshotState(),previousScoreSel=scoreSelectedId;
+   var vals=scoreVals(),total=computeScore(vals),selId=document.getElementById("score-item").value;
+   var name=document.getElementById("score-name").value.trim();
+   var reasons=[];document.querySelectorAll("[data-reason]").forEach(function(r){reasons[+r.getAttribute("data-reason")]=r.value.trim();});
+   var detail={values:vals.slice(0,5),reasons:reasons.slice(0,5),weights:[25,20,20,20,15],total:total,
+    reliability:document.getElementById("score-rel").value,
+    evidence:document.getElementById("score-evidence").value.trim(),evaluatedAt:Date.now()};
+   var note=SCORE_DEFS.map(function(d,i){return t("sc_"+d[0])+" "+vals[i]+"/100"+(reasons[i]?" — "+reasons[i]:"");}).join("\n")
+    +"\n"+t("score_evidence")+": "+(detail.evidence||"—")
+    +"\n"+t("evidence_level")+": "+t("rel_"+detail.reliability)
+    +"\n"+t("score_indicative");
+   var target=(selId&&byId(selId))?byId(selId):null;
+   if(!target&&scoreSelectedId&&byId(scoreSelectedId)&&name===itemTitle(byId(scoreSelectedId)))target=byId(scoreSelectedId);
+   if(target){
+    target.score=total;target.scoreDetail=detail;target.fields=target.fields||{};
+    target.fields.notes=note;target.updated=Date.now();scoreSelectedId=target.id;
+    logAct("act_scored",itemTitle(target));
+   }else{
+    if(!name){toast(t("required"),true);render();return;}
+    var createdS={id:uid(),type:"idea",title:name,category:"creator",status:"idea",prevStatus:null,score:total,scoreDetail:detail,demo:false,created:Date.now(),updated:Date.now(),fields:{notes:note,evidence:"hypothesis"}};
+    state.items.unshift(createdS);scoreSelectedId=createdS.id;logAct("act_scored",name);
+   }
+   if(!commitOrRollback(previousScore)){scoreSelectedId=previousScoreSel;btn.disabled=false;btn.textContent="★ "+t("score_save");return;}
+   render();toast(t("score_saved")+" · "+total+"/100");
+  }}
+ else if(a==="save-profit"){var previousProfit=snapshotState();var p=readProfit(),r=profitCalc(p);
+   state.calc={price:Math.max(0,p.price||0),sales:Math.max(0,Math.floor(p.sales||0)),dev:Math.max(0,p.dev||0),recurring:Math.max(0,p.recurring||0),commission:clampNum(p.commission,0,100,0),marketing:Math.max(0,p.marketing||0),other:Math.max(0,p.other||0),variable:Math.max(0,p.variable||0),profit:r.main.profit,breakeven:r.breakeven};
+   logAct("act_calc","");
+   if(!commitOrRollback(previousProfit))return;
+   toast(t("p_saved"));}
+ else if(a==="generate-lab"){
+   var selL=document.getElementById("lab-item").value,itL=byId(selL);
+   var nameL=document.getElementById("lab-name").value.trim()||(itL?itemTitle(itL):"");
+   if(!nameL){toast(t("required"),true);return;}
+   var fL=(itL&&itL.fields)||{},fmtL=document.getElementById("lab-fmt").value;
+   var isEdit=!!(itL&&itL.type==="project"&&nameL===itemTitle(itL));
+   labDraft={title:nameL,category:document.getElementById("lab-cat").value,format:fmtL,
+    mode:isEdit?"edit":"create",itemId:isEdit?itL.id:null,sourceId:(!isEdit&&itL)?itL.id:null,savedFingerprint:null,
+    body:labText(nameL,document.getElementById("lab-cat").value,fL.audience||fL.target||(state.lang==="it"?"creatori indipendenti":"independent creators"),fL.problem||(state.lang==="it"?"un problema concreto e ricorrente del pubblico scelto":"a concrete, recurring problem of the chosen audience"),itemDesc(itL||{fields:{}}),fmtL)};
+   render();}
+ else if(a==="save-lab"){if(labDraft&&!btn.disabled){
+   btn.disabled=true;var oldLabel=btn.textContent;btn.textContent=t("saving");
+   var previousLab=snapshotState(),previousLabDraft=JSON.parse(JSON.stringify(labDraft));
+   var title=document.getElementById("lab-draft-title").value.trim()||labDraft.title;
+   var bodyL=document.getElementById("lab-draft-body").value;
+   var fingerprint=title+"\n"+bodyL;
+   var existing=labDraft.itemId?byId(labDraft.itemId):null;
+   if(existing){
+    existing.title=title;delete existing.titleKey;existing.category=labDraft.category;
+    existing.fields=Object.assign({},existing.fields||{},{body:bodyL,format:labDraft.format,evidence:(existing.fields||{}).evidence||"hypothesis"});
+    existing.demo=false;existing.updated=Date.now();
+    logAct("act_updated",title);
+    if(!commitOrRollback(previousLab)){labDraft=previousLabDraft;btn.disabled=false;btn.textContent=oldLabel;return;}
+    labDraft.mode="edit";labDraft.savedFingerprint=fingerprint;
+    render();toast(t("lab_updated"));
+   }else{
+    var created={id:uid(),type:"project",title:title,category:labDraft.category,status:"working",prevStatus:null,score:null,demo:false,created:Date.now(),updated:Date.now(),fields:{body:bodyL,format:labDraft.format,evidence:"hypothesis"}};
+    if(labDraft.sourceId)created.fields.sourceId=labDraft.sourceId;
+    state.items.unshift(created);
+    labDraft.itemId=created.id;labDraft.mode="edit";labDraft.savedFingerprint=fingerprint;
+    logAct("act_created",title);
+    if(!commitOrRollback(previousLab)){labDraft=previousLabDraft;btn.disabled=false;btn.textContent=oldLabel;return;}
+    render();toast(t("lab_saved"));
+   }
+  }}
+ else if(a==="generate-launch"){
+   var selP=document.getElementById("launch-item").value,itP=byId(selP);
+   var nameP=document.getElementById("launch-name").value.trim()||(itP?itemTitle(itP):"");
+   if(!nameP){toast(t("required"),true);return;}
+   var fP=(itP&&itP.fields)||{};
+   var price=parseFloat(document.getElementById("launch-price").value);
+   if(!isFinite(price)||price<0){toast(t("required"),true);return;}
+   var promoRaw=document.getElementById("launch-promo").value.trim();
+   var promoPrice=promoRaw===""?null:parseFloat(promoRaw);
+   if(promoPrice!=null&&(!isFinite(promoPrice)||promoPrice<0||promoPrice>=price)){toast(t("launch_promo_invalid"),true);return;}
+   var daysRaw=document.getElementById("launch-days").value.trim();
+   var promoDays=daysRaw===""?null:parseInt(daysRaw,10);
+   if(promoDays!=null&&(!isFinite(promoDays)||promoDays<1||promoDays>60)){toast(t("required"),true);return;}
+   var launchDate=document.getElementById("launch-date").value||todayISO();
+   if(!validDateStr(launchDate)){toast(t("invalid_date"),true);return;}
+   var feats=[];document.querySelectorAll("[data-launch-feat]").forEach(function(cb){if(cb.checked)feats.push(cb.getAttribute("data-launch-feat"));});
+   var opts={price:price,promoPrice:promoPrice,promoDays:promoDays,launchDate:launchDate,features:feats};
+   launchDraft={title:nameP,category:itP?itP.category:"creator",itemId:selP||null,savedId:null,price:price,opts:opts,
+    body:launchText(nameP,itP?itP.category:"creator",fP.audience||fP.target||(state.lang==="it"?"creatori indipendenti":"independent creators"),fP.problem||(state.lang==="it"?"perdere tempo senza un sistema":"wasting time without a system"),opts)};
+   render();}
+
+ else if(a==="save-launch"){if(launchDraft&&!btn.disabled){
+   btn.disabled=true;var oldLaunchLabel=btn.textContent;btn.textContent=t("saving");
+   var previousLaunch=snapshotState(),previousLaunchDraft=JSON.parse(JSON.stringify(launchDraft));
+   var lt=document.getElementById("launch-draft-title").value.trim()||launchDraft.title;
+   var body=document.getElementById("launch-draft-body").value;
+   var hostId=launchDraft.savedId||launchDraft.itemId;
+   var host=hostId?byId(hostId):null;
+   if(host){
+    host.title=lt;delete host.titleKey;host.demo=false;
+    host.fields=Object.assign({},host.fields||{},{body:body,price:fmtMoney(launchDraft.price),launchSettings:JSON.stringify(launchDraft.opts||{})});
+    host.updated=Date.now();launchDraft.savedId=host.id;launchDraft.itemId=host.id;
+    logAct("act_updated",lt);
+    if(!commitOrRollback(previousLaunch)){launchDraft=previousLaunchDraft;btn.disabled=false;btn.textContent=oldLaunchLabel;return;}
+    render();toast(t("launch_updated"));
+   }else{
+    var createdL={id:uid(),type:"project",title:lt,category:launchDraft.category,status:"working",prevStatus:null,score:null,demo:false,created:Date.now(),updated:Date.now(),fields:{body:body,price:fmtMoney(launchDraft.price),launchSettings:JSON.stringify(launchDraft.opts||{}),evidence:"hypothesis"}};
+    state.items.unshift(createdL);launchDraft.savedId=createdL.id;launchDraft.itemId=createdL.id;
+    logAct("act_created",lt);
+    if(!commitOrRollback(previousLaunch)){launchDraft=previousLaunchDraft;btn.disabled=false;btn.textContent=oldLaunchLabel;return;}
+    render();toast(t("launch_saved"));
+   }
+  }}
+ else if(a==="copy-el"){var el=document.getElementById(btn.getAttribute("data-el"));if(el)copyText(el.value);}
+ else if(a==="download-el"){var el2=document.getElementById(btn.getAttribute("data-el"));if(el2)download(btn.getAttribute("data-name")||"export.txt",el2.value);}
+ else if(a==="archive-section"){archiveFilter.section=btn.getAttribute("data-s");render();}
+ else if(a==="export-json"){var backup={app:"digital-product-radar",schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),state:state};
+   download("digital-product-radar-backup.json",JSON.stringify(backup,null,2),"application/json");
+   var previousBackup=snapshotState();logAct("act_backup","");
+   if(!persist(true))state=previousBackup;
+   toast(t("backup_done"));}
+ else if(a==="export-txt"){var txt=state.items.map(function(i){return "["+t("type_"+i.type)+" · "+t("st_"+i.status)+"] "+itemTitle(i)+" ("+t("cat_"+i.category)+")"+(i.score!=null?" — "+i.score+"/100":"")+"\n"+itemDesc(i);}).join("\n\n");download("digital-product-radar-archive.txt",txt);}
+ else if(a==="download-report"){download("digital-product-radar-report.html","<!doctype html><html lang=\""+state.lang+"\"><head><meta charset=\"utf-8\"><title>DIGITAL PRODUCT RADAR — "+t("report_title")+"</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6;color:#16123d}pre{white-space:pre-wrap;font-family:inherit}</style></head><body><pre>"+esc(reportText())+"</pre></body></html>","text/html;charset=utf-8");}
+ else if(a==="copy-report"){copyText(reportText());}
+});
+document.getElementById("modal-root").addEventListener("click",function(e){if(e.target.id==="modal-root")closeModal();});
+/* ---------------- init ---------------- */
+load();
+render();
+if(storageCorrupt)setTimeout(function(){toast(t("storage_corrupt"),true);},300);
+</script>
+</body>
+</html>
